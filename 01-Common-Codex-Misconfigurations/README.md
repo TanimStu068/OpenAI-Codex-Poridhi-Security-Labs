@@ -1,0 +1,10 @@
+# Common Codex Misconfigurations
+
+Hands-on labs covering security risks and defensive practices for OpenAI Codex.
+
+## Labs
+
+| Lab | Title | What it covers | Status |
+| --- | --- | --- | --- |
+| 01 | [Codex Full-Access and Sandbox Security Testing](./Lab-01/README.md) | Full-access mode, sandbox restrictions, approval policies, canary testing, configuration auditing, and remediation | Available |
+| 02 | [Malicious Repository and Prompt Injection Testing](./Lab-02/README.md) | Repository-controlled instructions, malicious AGENTS.md files, indirect prompt injection, untrusted content, and defensive testing | Available |

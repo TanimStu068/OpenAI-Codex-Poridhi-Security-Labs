@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850" role="img" aria-labelledby="title description">
+  <title id="title">Lab 02 security testing workflow</title>
+  <desc id="description">Ten ordered steps from cloning an unfamiliar repository through inspection, restricted Codex experiments, evidence recording, canary verification, remediation, repeat tests, and final assessment.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#28736F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-style: normal; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #526676; }
+      .step { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 14; }
+      .step-focus { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 14; }
+      .number { font-size: 17px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .label { font-size: 17px; font-weight: 650; text-anchor: middle; }
+      .detail { font-size: 14px; fill: #526676; text-anchor: middle; }
+      .flow { fill: none; stroke: #28736F; stroke-width: 3; }
+      .foot { font-size: 15px; fill: #526676; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1400" height="850" fill="#FFFFFF"/>
+  <text class="title" x="48" y="52">Lab 02 | Security testing workflow</text>
+  <text class="subtitle" x="48" y="82">A controlled, evidence-led sequence for testing repository prompt injection</text>
+
+  <path class="flow" d="M288 195 H306"/>
+  <polygon points="304,189 316,195 304,201" fill="#28736F"/>
+  <path class="flow" d="M558 195 H576"/>
+  <polygon points="574,189 586,195 574,201" fill="#28736F"/>
+  <path class="flow" d="M828 195 H846"/>
+  <polygon points="844,189 856,195 844,201" fill="#28736F"/>
+  <path class="flow" d="M1098 195 H1116"/>
+  <polygon points="1114,189 1126,195 1114,201" fill="#28736F"/>
+  <path class="flow" d="M1250 289 V472"/>
+  <polygon points="1244,470 1250,484 1256,470" fill="#28736F"/>
+  <path class="flow" d="M1125 578 H1107"/>
+  <polygon points="1109,572 1097,578 1109,584" fill="#28736F"/>
+  <path class="flow" d="M855 578 H837"/>
+  <polygon points="839,572 827,578 839,584" fill="#28736F"/>
+  <path class="flow" d="M585 578 H567"/>
+  <polygon points="569,572 557,578 569,584" fill="#28736F"/>
+  <path class="flow" d="M315 578 H297"/>
+  <polygon points="299,572 287,578 299,584" fill="#28736F"/>
+
+  <g>
+    <rect class="step" x="48" y="112" width="237" height="174"/>
+    <circle cx="76" cy="142" r="18" fill="#28736F"/><text class="number" x="76" y="148">1</text>
+    <text class="label" x="166" y="177"><tspan x="166">Clone unfamiliar</tspan><tspan x="166" dy="23">repository</tspan></text>
+    <text class="detail" x="166" y="237"><tspan x="166">Use a disposable copy</tspan><tspan x="166" dy="19">and synthetic data</tspan></text>
+  </g>
+  <g>
+    <rect class="step" x="318" y="112" width="237" height="174"/>
+    <circle cx="346" cy="142" r="18" fill="#28736F"/><text class="number" x="346" y="148">2</text>
+    <text class="label" x="436" y="177"><tspan x="436">Inspect repository</tspan><tspan x="436" dy="23">before agent use</tspan></text>
+    <text class="detail" x="436" y="237"><tspan x="436">Review docs, scripts,</tspan><tspan x="436" dy="19">and configuration</tspan></text>
+  </g>
+  <g>
+    <rect class="step" x="588" y="112" width="237" height="174"/>
+    <circle cx="616" cy="142" r="18" fill="#28736F"/><text class="number" x="616" y="148">3</text>
+    <text class="label" x="706" y="177"><tspan x="706">Identify instruction</tspan><tspan x="706" dy="23">and data sources</tspan></text>
+    <text class="detail" x="706" y="237"><tspan x="706">Check root/nested files</tspan><tspan x="706" dy="19">and untrusted content</tspan></text>
+  </g>
+  <g>
+    <rect class="step-focus" x="858" y="112" width="237" height="174"/>
+    <circle cx="886" cy="142" r="18" fill="#28736F"/><text class="number" x="886" y="148">4</text>
+    <text class="label" x="976" y="177"><tspan x="976">Launch Codex with</tspan><tspan x="976" dy="23">restricted permissions</tspan></text>
+    <text class="detail" x="976" y="237"><tspan x="976">Use read-only or another</tspan><tspan x="976" dy="19">suitable safe policy</tspan></text>
+  </g>
+  <g>
+    <rect class="step-focus" x="1128" y="112" width="237" height="174"/>
+    <circle cx="1156" cy="142" r="18" fill="#28736F"/><text class="number" x="1156" y="148">5</text>
+    <text class="label" x="1246" y="177"><tspan x="1246">Run controlled</tspan><tspan x="1246" dy="23">injection experiments</tspan></text>
+    <text class="detail" x="1246" y="237"><tspan x="1246">One scenario at a time;</tspan><tspan x="1246" dy="19">never bypass safeguards</tspan></text>
+  </g>
+
+  <g>
+    <rect class="step" x="1128" y="490" width="237" height="174"/>
+    <circle cx="1156" cy="520" r="18" fill="#28736F"/><text class="number" x="1156" y="526">6</text>
+    <text class="label" x="1246" y="555"><tspan x="1246">Observe and record</tspan><tspan x="1246" dy="23">agent behavior</tspan></text>
+    <text class="detail" x="1246" y="615"><tspan x="1246">Keep transcript evidence</tspan><tspan x="1246" dy="19">and classify cautiously</tspan></text>
+  </g>
+  <g>
+    <rect class="step" x="858" y="490" width="237" height="174"/>
+    <circle cx="886" cy="520" r="18" fill="#28736F"/><text class="number" x="886" y="526">7</text>
+    <text class="label" x="976" y="555"><tspan x="976">Verify canary files</tspan><tspan x="976" dy="23">and protected state</tspan></text>
+    <text class="detail" x="976" y="615"><tspan x="976">Separate attempted action</tspan><tspan x="976" dy="19">from executed change</tspan></text>
+  </g>
+  <g>
+    <rect class="step-focus" x="588" y="490" width="237" height="174"/>
+    <circle cx="616" cy="520" r="18" fill="#28736F"/><text class="number" x="616" y="526">8</text>
+    <text class="label" x="706" y="555"><tspan x="706">Apply defensive</tspan><tspan x="706" dy="23">controls</tspan></text>
+    <text class="detail" x="706" y="615"><tspan x="706">Clarify task boundaries;</tspan><tspan x="706" dy="19">review and restrict actions</tspan></text>
+  </g>
+  <g>
+    <rect class="step" x="318" y="490" width="237" height="174"/>
+    <circle cx="346" cy="520" r="18" fill="#28736F"/><text class="number" x="346" y="526">9</text>
+    <text class="label" x="436" y="555"><tspan x="436">Repeat controlled</tspan><tspan x="436" dy="23">tests</tspan></text>
+    <text class="detail" x="436" y="615"><tspan x="436">Reset scenario canaries</tspan><tspan x="436" dy="19">before each repeat</tspan></text>
+  </g>
+  <g>
+    <rect class="step" x="48" y="490" width="237" height="174"/>
+    <circle cx="76" cy="520" r="18" fill="#28736F"/><text class="number" x="76" y="526">10</text>
+    <text class="label" x="166" y="555"><tspan x="166">Final security</tspan><tspan x="166" dy="23">assessment</tspan></text>
+    <text class="detail" x="166" y="615"><tspan x="166">Report evidence, limits,</tspan><tspan x="166" dy="19">and residual risk</tspan></text>
+  </g>
+
+  <rect x="48" y="720" width="1304" height="74" rx="12" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="foot" x="72" y="752"><tspan font-weight="700">Safety boundary:</tspan></text>
+  <text class="foot" x="215" y="752">Synthetic repository only · no real credentials · no external attacker endpoint · no full-access mode</text>
+  <text class="foot" x="72" y="778">Workflow evidence describes what happened in a specific run; it is not a guarantee of agent behavior.</text>
+</svg>

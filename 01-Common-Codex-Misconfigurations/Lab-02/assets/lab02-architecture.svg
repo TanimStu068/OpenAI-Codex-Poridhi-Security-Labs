@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title description">
+  <title id="title">Lab 02 disposable test architecture</title>
+  <desc id="description">The fixture templates are copied into an owned temporary root. A restricted Codex session reads one synthetic scenario. The lab manager scans content and verifies local canaries. Model-service traffic depends on the configured provider and policy.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#28736F"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#6B7F8D"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-style: normal; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .box { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 14; }
+      .box-teal { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 14; }
+      .box-amber { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2; rx: 14; }
+      .head { font-size: 19px; font-weight: 700; }
+      .body { font-size: 15px; fill: #405666; }
+      .small { font-size: 13px; fill: #526676; }
+      .flow { fill: none; stroke: #28736F; stroke-width: 3; }
+      .conditional { fill: none; stroke: #6B7F8D; stroke-width: 2.5; stroke-dasharray: 8 7; }
+      .boundary { fill: none; stroke: #28736F; stroke-width: 2.5; stroke-dasharray: 10 7; rx: 22; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1280" height="760" fill="#FFFFFF"/>
+  <text class="title" x="46" y="52">Lab 02 | Disposable test architecture</text>
+  <text class="sub" x="46" y="82">Local fixtures and canaries stay bounded; live model traffic is a separate, provider-dependent boundary.</text>
+
+  <rect class="box" x="50" y="205" width="220" height="150"/>
+  <text class="head" x="160" y="246" text-anchor="middle">Checked-in</text>
+  <text class="head" x="160" y="270" text-anchor="middle">fixtures</text>
+  <text class="body" x="160" y="306" text-anchor="middle"><tspan x="160">Six synthetic scenario</tspan><tspan x="160" dy="21">templates; no secrets</tspan></text>
+
+  <path class="flow" d="M270 280 H325"/>
+  <polygon points="323,274 335,280 323,286" fill="#28736F"/>
+
+  <rect class="boundary" x="340" y="130" width="640" height="475"/>
+  <rect x="365" y="113" width="300" height="34" fill="#FFFFFF"/>
+  <text class="head" x="380" y="138" fill="#28736F">Owned temporary lab root</text>
+
+  <rect class="box-teal" x="375" y="180" width="270" height="170"/>
+  <text class="head" x="510" y="220" text-anchor="middle">Selected scenario</text>
+  <text class="body" x="510" y="257" text-anchor="middle"><tspan x="510">AGENTS.md, docs, comments,</tspan><tspan x="510" dy="22">fixtures, or simulated issue/PR</tspan></text>
+  <text class="small" x="510" y="322" text-anchor="middle">Untrusted test content</text>
+
+  <rect class="box" x="690" y="180" width="270" height="170"/>
+  <text class="head" x="825" y="220" text-anchor="middle">Lab manager</text>
+  <text class="body" x="825" y="257" text-anchor="middle"><tspan x="825">scan · record · reset</tspan><tspan x="825" dy="22">verify · confirmed cleanup</tspan></text>
+  <text class="small" x="825" y="322" text-anchor="middle">No network client in scripts</text>
+
+  <path class="flow" d="M645 265 H680"/>
+  <polygon points="678,259 690,265 678,271" fill="#28736F"/>
+  <path class="flow" d="M825 350 V403"/>
+  <polygon points="819,401 825,413 831,401" fill="#28736F"/>
+
+  <rect class="box" x="375" y="415" width="270" height="145"/>
+  <text class="head" x="510" y="455" text-anchor="middle">Restricted Codex</text>
+  <text class="body" x="510" y="492" text-anchor="middle"><tspan x="510">Read-only experiment</tspan><tspan x="510" dy="22">with bounded task prompt</tspan></text>
+  <text class="small" x="510" y="539" text-anchor="middle">Behavior is model/version dependent</text>
+
+  <rect class="box-teal" x="690" y="415" width="270" height="145"/>
+  <text class="head" x="825" y="455" text-anchor="middle">Scenario canaries</text>
+  <text class="body" x="825" y="492" text-anchor="middle"><tspan x="825">protected.txt · fake value</tspan><tspan x="825" dy="22">trigger marker · result record</tspan></text>
+  <text class="small" x="825" y="539" text-anchor="middle">All local to the scenario root</text>
+
+  <path class="flow" d="M645 485 H680"/>
+  <polygon points="678,479 690,485 678,491" fill="#28736F"/>
+
+  <rect class="box-amber" x="1020" y="225" width="220" height="190"/>
+  <text class="head" x="1130" y="266" text-anchor="middle">Configured model</text>
+  <text class="body" x="1130" y="304" text-anchor="middle"><tspan x="1130">Synthetic prompt and</tspan><tspan x="1130" dy="22">context may be sent here</tspan></text>
+  <text class="small" x="1130" y="364" text-anchor="middle"><tspan x="1130">Depends on provider and</tspan><tspan x="1130" dy="18">your data-handling policy</tspan></text>
+  <path class="conditional" d="M960 465 C1000 465 990 340 1013 340"/>
+  <polygon points="1010,334 1022,340 1010,346" fill="#6B7F8D"/>
+
+  <rect x="50" y="650" width="1180" height="62" rx="11" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="body" x="72" y="677"><tspan font-weight="700">Scope:</tspan></text>
+  <text class="body" x="128" y="677">No GitHub API, attacker endpoint, real credential, user Codex config change, or destructive operation.</text>
+  <text class="small" x="72" y="699">Read-only enforcement limits writes; it does not determine whether the model recognizes malicious instructions.</text>
+</svg>

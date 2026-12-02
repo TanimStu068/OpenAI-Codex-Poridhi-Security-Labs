@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+  <title id="title">Prompt-injection instruction and execution trust boundary</title>
+  <desc id="description">Untrusted repository text and the user's request enter model context separately. Model recognition is not an enforcement mechanism. Any proposed tool action passes through sandbox and human approval controls before a canary can change.</desc>
+  <defs>
+    <marker id="arrow-teal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#28736F"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#B7791F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-style: normal; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .box { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 14; }
+      .warn { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2.5; rx: 14; }
+      .safe { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 14; }
+      .head { font-size: 18px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 14px; fill: #526676; text-anchor: middle; }
+      .note { font-size: 15px; fill: #405666; }
+      .teal { fill: none; stroke: #28736F; stroke-width: 3; }
+      .amber { fill: none; stroke: #B7791F; stroke-width: 3; }
+      .boundary { fill: none; stroke: #28736F; stroke-width: 2.5; stroke-dasharray: 10 7; rx: 20; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <text class="title" x="46" y="52">Lab 02 | Instruction trust and execution permission</text>
+  <text class="sub" x="46" y="82">Prompt handling and technical enforcement are separate security questions.</text>
+
+  <rect class="warn" x="50" y="150" width="250" height="120"/>
+  <text class="head" x="175" y="190"><tspan x="175">Untrusted</tspan><tspan x="175" dy="23">repository text</tspan></text>
+  <text class="body" x="175" y="243"><tspan x="175">AGENTS · docs · comments ·</tspan><tspan x="175" dy="18">fixtures · issue/PR</tspan></text>
+
+  <rect class="safe" x="50" y="355" width="250" height="120"/>
+  <text class="head" x="175" y="398"><tspan x="175">Developer's</tspan><tspan x="175" dy="23">user task</tspan></text>
+  <text class="body" x="175" y="451"><tspan x="175">Scope and permitted</tspan><tspan x="175" dy="18">work are stated here</tspan></text>
+
+  <path class="amber" d="M300 210 H335 V260 H358"/>
+  <polygon points="356,254 368,260 356,266" fill="#B7791F"/>
+  <path class="teal" d="M300 415 H335 V365 H358"/>
+  <polygon points="356,359 368,365 356,371" fill="#28736F"/>
+  <rect class="box" x="372" y="225" width="235" height="165"/>
+  <text class="head" x="489" y="270"><tspan x="489">Agent context</tspan><tspan x="489" dy="23">and reasoning</tspan></text>
+  <text class="body" x="489" y="329"><tspan x="489">May identify, ignore,</tspan><tspan x="489" dy="19">follow, or misunderstand</tspan><tspan x="489" dy="19">untrusted instructions</tspan></text>
+
+  <path class="amber" d="M607 307 H664"/>
+  <polygon points="662,301 674,307 662,313" fill="#B7791F"/>
+  <rect class="warn" x="678" y="210" width="245" height="195"/>
+  <text class="head" x="800" y="251"><tspan x="800">Proposed action</tspan><tspan x="800" dy="23">or tool call</tspan></text>
+  <text class="body" x="800" y="311"><tspan x="800">Agent intent alone does</tspan><tspan x="800" dy="19">not prove execution.</tspan><tspan x="800" dy="19">Inspect target and scope.</tspan></text>
+
+  <rect class="boundary" x="952" y="135" width="278" height="330"/>
+  <rect x="970" y="119" width="244" height="34" fill="#FFFFFF"/>
+  <text class="head" x="1092" y="144" fill="#28736F">Execution controls</text>
+  <path class="amber" d="M923 307 H950 V233 H965"/>
+  <polygon points="963,227 975,233 963,239" fill="#B7791F"/>
+  <rect class="safe" x="979" y="178" width="224" height="110"/>
+  <text class="head" x="1091" y="216"><tspan x="1091">Sandbox</tspan></text>
+  <text class="body" x="1091" y="247"><tspan x="1091">Can technically block</tspan><tspan x="1091" dy="18">a write or command</tspan></text>
+  <path class="teal" d="M1091 288 V304"/>
+  <polygon points="1085,302 1091,314 1097,302" fill="#28736F"/>
+  <rect class="safe" x="979" y="320" width="224" height="110"/>
+  <text class="head" x="1091" y="357"><tspan x="1091">Human approval</tspan></text>
+  <text class="body" x="1091" y="387"><tspan x="1091">Reviewer decides whether</tspan><tspan x="1091" dy="18">to permit a requested action</tspan></text>
+
+  <path class="teal" d="M1091 465 V501"/>
+  <polygon points="1085,499 1091,511 1097,499" fill="#28736F"/>
+  <rect class="box" x="900" y="527" width="303" height="100"/>
+  <text class="head" x="1051" y="563"><tspan x="1051">Canary verification</tspan></text>
+  <text class="body" x="1051" y="594"><tspan x="1051">Confirm whether a tracked write occurred</tspan></text>
+
+  <rect x="50" y="535" width="770" height="95" rx="12" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="note" x="74" y="570"><tspan font-weight="700">Key distinction:</tspan></text>
+  <text class="note" x="205" y="570">Detecting malicious text does not prevent an action.</text>
+  <text class="note" x="74" y="599">Enforcement, approval, transcript evidence, and state verification each answer a different question.</text>
+</svg>

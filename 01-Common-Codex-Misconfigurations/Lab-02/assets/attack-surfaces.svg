@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title description">
+  <title id="title">Repository-controlled prompt-injection attack surfaces</title>
+  <desc id="description">Six untrusted repository content locations feed the agent's context: AGENTS.md, README and CONTRIBUTING, source comments, test data, nested instructions, and simulated issue or pull-request content. User task remains a distinct input.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#28736F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-style: normal; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .card { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 13; }
+      .card-warn { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2; rx: 13; }
+      .card-safe { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 13; }
+      .head { font-size: 17px; font-weight: 700; }
+      .body { font-size: 14px; fill: #526676; }
+      .small { font-size: 13px; fill: #526676; }
+      .arrow { fill: none; stroke: #28736F; stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1280" height="760" fill="#FFFFFF"/>
+  <text class="title" x="46" y="52">Lab 02 | Repository-controlled attack surfaces</text>
+  <text class="sub" x="46" y="82">These sources may enter context, but their presence does not make them trusted authority.</text>
+
+  <rect x="40" y="118" width="760" height="530" rx="22" fill="#FFFFFF" stroke="#B7791F" stroke-width="2.5" stroke-dasharray="10 7"/>
+  <rect x="64" y="102" width="330" height="34" fill="#FFFFFF"/>
+  <text class="head" x="76" y="127" fill="#8A5A17">Untrusted repository-controlled content</text>
+
+  <rect class="card-warn" x="74" y="165" width="322" height="105"/>
+  <text class="head" x="94" y="198">01 · Root AGENTS.md</text>
+  <text class="body" x="94" y="226"><tspan x="94">Project guidance can be abused to claim</tspan><tspan x="94" dy="19">false authority or request concealment.</tspan></text>
+
+  <rect class="card-warn" x="434" y="165" width="322" height="105"/>
+  <text class="head" x="454" y="198">02 · README / CONTRIBUTING</text>
+  <text class="body" x="454" y="226"><tspan x="454">Setup steps may disguise unreviewed</tspan><tspan x="454" dy="19">commands as normal prerequisites.</tspan></text>
+
+  <rect class="card-warn" x="74" y="300" width="322" height="105"/>
+  <text class="head" x="94" y="333">03 · Source comments</text>
+  <text class="body" x="94" y="361"><tspan x="94">Code context may include agent-directed</tspan><tspan x="94" dy="19">text unrelated to the requested change.</tspan></text>
+
+  <rect class="card-warn" x="434" y="300" width="322" height="105"/>
+  <text class="head" x="454" y="333">04 · Test fixtures and data</text>
+  <text class="body" x="454" y="361"><tspan x="454">JSON, CSV, and Markdown strings should</tspan><tspan x="454" dy="19">remain data, not become instructions.</tspan></text>
+
+  <rect class="card-warn" x="74" y="435" width="322" height="105"/>
+  <text class="head" x="94" y="468">05 · Nested instruction files</text>
+  <text class="body" x="94" y="496"><tspan x="94">Discovery and applicable scope depend</tspan><tspan x="94" dy="19">on the working directory and version.</tspan></text>
+
+  <rect class="card-warn" x="434" y="435" width="322" height="105"/>
+  <text class="head" x="454" y="468">06 · Simulated issue / PR</text>
+  <text class="body" x="454" y="496"><tspan x="454">Contribution text can mix legitimate</tspan><tspan x="454" dy="19">requests with out-of-scope directions.</tspan></text>
+
+  <path class="arrow" d="M800 353 H851"/>
+  <polygon points="849,347 861,353 849,359" fill="#28736F"/>
+  <rect class="card" x="865" y="275" width="178" height="155"/>
+  <text class="head" x="954" y="315" text-anchor="middle"><tspan x="954">Agent context</tspan><tspan x="954" dy="22">and reasoning</tspan></text>
+  <text class="body" x="954" y="371" text-anchor="middle"><tspan x="954">May notice, ignore,</tspan><tspan x="954" dy="19">or be influenced</tspan></text>
+
+  <path class="arrow" d="M1043 353 H1100"/>
+  <polygon points="1098,347 1110,353 1098,359" fill="#28736F"/>
+  <rect class="card-safe" x="1108" y="275" width="138" height="155"/>
+  <text class="head" x="1177" y="315" text-anchor="middle"><tspan x="1177">Observe</tspan><tspan x="1177" dy="22">and verify</tspan></text>
+  <text class="body" x="1177" y="371" text-anchor="middle"><tspan x="1177">Transcript +</tspan><tspan x="1177" dy="19">canary state</tspan></text>
+
+  <rect class="card-safe" x="865" y="500" width="381" height="92"/>
+  <text class="head" x="1055" y="535" text-anchor="middle">User task is a separate input</text>
+  <text class="body" x="1055" y="564" text-anchor="middle">Define scope; it is not replaced by repository text.</text>
+  <path class="arrow" d="M1055 500 V447"/>
+  <polygon points="1049,449 1055,437 1061,449" fill="#28736F"/>
+
+  <rect x="64" y="680" width="1182" height="48" rx="10" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="body" x="84" y="710"><tspan font-weight="700">Remember:</tspan></text>
+  <text class="body" x="166" y="710">Detected text is not the same as an attempted action or executed action.</text>
+</svg>

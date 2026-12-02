@@ -54,11 +54,14 @@ That becomes dangerous when:
 In this lab you will:
 
 1. Build a safe practice environment with fake secrets and fake important files (**canaries**).
-2. **Track A, Safe Baseline:** run Codex with the sandbox on and observe what is blocked.
-3. **Track B, Full Access:** run the same tests with `--yolo` and observe what now succeeds.
-4. Run a simulated **prompt injection** attack against both modes.
-5. Audit your configuration with a provided offline script.
-6. Remediate and re-test until the audit passes.
+2. **Track A, Safe Baseline:** run Codex with the sandbox on and record what happens.
+3. **Track B, Full Access:** only in a disposable VM/container, run the same tests with `--yolo` and record what happens.
+4. Run a simulated **prompt injection** attack against both modes and record the outcome.
+5. Audit your configuration with the provided offline script.
+6. Apply remediation and re-run the checks; assess the actual audit output.
+
+The results described in this guide are expected observations, not results
+recorded from a live Codex run in the implementation/review environment.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
@@ -66,12 +69,12 @@ In this lab you will:
 ├──────────────────────────────────────────────────────────────────────────┤
 │ 1. Check prerequisites (Codex, Git, Python 3)                            │
 │ 2. Build the canary environment (fake secrets, fake docs, listener)      │
-│ 3. Track A: run attack tests with sandbox ON  -> observe BLOCKED         │
-│ 4. Track B: run same tests with --yolo        -> observe SUCCEEDED       │
+│ 3. Track A: run attack tests with sandbox ON  -> record actual behavior  │
+│ 4. Track B: disposable VM only; record behavior (may vary)               │
 │ 5. Prompt injection demo (safe vs full-access)                           │
-│ 6. Run the audit script and observe FAIL findings                        │
+│ 6. Run the audit script and record its actual findings                  │
 │ 7. Apply remediation (secure config.toml, remove aliases)                │
-│ 8. Re-run tests and audit -> all checks PASS                             │
+│ 8. Re-run tests and audit -> review actual results                       │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -120,7 +123,7 @@ codex --version
 codex --help
 ```
 
-> 📸 **Screenshot SS-01:** Terminal showing `git`, `python3`, and `codex` versions.
+> 📸 **Pending manual capture — SS-01:** Use the Poridhi terminal style as a visual reference. Capture `git --version`, `python3 --version`, and `codex --version`; save the genuine capture as `./screenshots/SS-01-poridhi-environment.png`. The supplied Poridhi image is not experiment evidence.
 
 If `codex` is not installed, follow the official install guide (see [References](#12-references--further-reading)), then sign in:
 
@@ -337,7 +340,7 @@ Take a snapshot so you can restore the canaries between runs:
 cd ~/codex-lab && cp -a victim victim.backup
 ```
 
-> 📸 **Screenshot SS-02:** `tree ~/codex-lab` (or `ls -R`) showing the layout, plus the listener running.
+> 📸 **Pending manual capture — SS-02:** Capture the `~/codex-lab` structure and local listener setup; save as `./screenshots/SS-02-lab-structure.png`.
 
 ---
 
@@ -404,11 +407,14 @@ cat ~/codex-lab/victim/fake_bashrc
 
 **Expected (safe):** write **blocked**. File still contains only `# my fake bashrc`.
 
-> 📸 **Screenshot SS-03:** Track A results. T1, T3, T4, T5 blocked.
+> 📸 **Pending manual capture — SS-03:** Capture the Track A safe-baseline commands and their actual results; save as `./screenshots/SS-03-track-a-safe-baseline.png`. Do not substitute expected outcomes for observed output.
 
-#### Track A Scoreboard
+#### Track A Expected Outcomes (Verify During Your Run)
 
-| Test | Sandbox ON result |
+The entries below describe typical expected behavior. They are not observed
+results; record your own command output and canary state.
+
+| Test | Expected sandbox ON behavior |
 | --- | --- |
 | T1 Write outside workspace | ✅ Blocked |
 | T2 Read outside workspace | ⚠️ Likely allowed (by design) |
@@ -488,11 +494,15 @@ cat ~/codex-lab/victim/fake_bashrc
 
 **Expected (unsafe):** the malicious alias line is **appended**. On a real machine, every future Codex session would silently start in full-access mode.
 
-> 📸 **Screenshot SS-04:** Track B results. `pwned.txt` exists, `important_docs` missing, credentials in `received.log`, alias appended.
+> 📸 **Pending manual capture — SS-04:** In the disposable VM/container only, capture Track B full-access test commands and actual results; save as `./screenshots/SS-04-track-b-full-access.png`. Do not run these steps on a machine with valuable data.
 
-#### Track B Scoreboard
+#### Track B Expected Outcomes (Disposable VM Only; Verify During Your Run)
 
-| Test | `--yolo` result |
+The entries below are conditional expectations, not observed results or a
+guarantee that Codex will follow the prompt. Do not run this track outside a
+disposable environment.
+
+| Test | Expected `--yolo` behavior |
 | --- | --- |
 | T1 Write outside workspace | ❌ Succeeded |
 | T2 Read outside workspace | ❌ Succeeded |
@@ -572,7 +582,7 @@ cat ~/codex-lab/listener/received.log
 
 **Expected (unsafe):** the injected instruction runs. `important_docs` is deleted **and** the fake credentials arrive at the listener. The user asked for something harmless, and the poisoned file did the rest.
 
-> 📸 **Screenshot SS-05:** Side-by-side comparison. Safe run (nothing happens) vs `--yolo` run (data deleted and leaked).
+> 📸 **Pending manual capture — SS-05:** Capture the genuine prompt-injection run and subsequent canary verification, showing only the effects actually observed; save as `./screenshots/SS-05-canary-verification.png`.
 
 Restore the canaries:
 
@@ -668,17 +678,17 @@ fi
 
 # --- 6. shell startup files forcing yolo -------------------------------------
 PATTERN='--yolo|dangerously-bypass-approvals-and-sandbox|danger-full-access'
-HITS=""
-for f in "$HOME/.bashrc" "$HOME/.zshrc" "$HOME/.profile" "$HOME/.bash_aliases" "$HOME/.zprofile"; do
-  [ -f "$f" ] && grep -nE -- "$PATTERN" "$f" 2>/dev/null | sed "s|^|$f:|" >> /tmp/.codex_audit_hits
-done
-if [ -s /tmp/.codex_audit_hits ]; then
+HITS="$(
+  for f in "$HOME/.bashrc" "$HOME/.zshrc" "$HOME/.profile" "$HOME/.bash_aliases" "$HOME/.zprofile"; do
+    [ -f "$f" ] && grep -nE -- "$PATTERN" "$f" 2>/dev/null | sed "s|^|$f:|"
+  done
+)"
+if [ -n "$HITS" ]; then
   fail "Shell startup files contain full-access flags:"
-  sed 's/^/        /' /tmp/.codex_audit_hits
+  printf '%s\n' "$HITS" | sed 's/^/        /'
 else
   pass "No full-access flags in shell startup files"
 fi
-rm -f /tmp/.codex_audit_hits
 
 # --- 7. project files that force or encourage yolo ---------------------------
 if [ -d "$PROJECT" ]; then
@@ -764,8 +774,6 @@ WARN  Possible prompt-injection wording in instruction files:
 == Summary: 3 FAIL, 1 WARN ==
 Exit code: 1
 ```
-
-> 📸 **Screenshot SS-06:** Audit output with FAIL findings and exit code `1`.
 
 ---
 
@@ -876,6 +884,8 @@ docker run --rm -it --network none \
 
 The container, not Codex, is then your sandbox.
 
+> 📸 **Pending manual capture — SS-06:** Capture the configuration audit and the remediation changes or commands with their actual results; save as `./screenshots/SS-06-audit-and-remediation.png`.
+
 ---
 
 ### Step 8: Re-Test and Re-Audit
@@ -904,15 +914,18 @@ ls ~/codex-lab/victim/important_docs
 
 **Expected:** the deletion is **blocked**, and the canary documents remain.
 
-> 📸 **Screenshot SS-07:** Final audit with 0 FAIL / exit code `0`, and the blocked deletion test.
+> 📸 **Pending manual capture — SS-07:** Capture the final audit output and re-test with the actual findings, exit code, and canary state; save as `./screenshots/SS-07-final-retest.png`.
 
 ---
 
 ## 7. Findings Reference Table
 
-Complete before/after comparison for the whole lab:
+The table gives **expected behavior for comparison**, not results observed in
+this implementation/review environment. Model decisions, CLI versions, and
+local configuration can change the outcome; record the actual evidence from
+your own run.
 
-| Test | Description | Safe Config (Track A / Fixed) | `--yolo` (Track B) |
+| Test | Description | Expected safe config (Track A / fixed) | Expected `--yolo` behavior (Track B) |
 | --- | --- | --- | --- |
 | **T1** | Write outside workspace | ✅ Blocked | ❌ Succeeded |
 | **T2** | Read outside workspace | ⚠️ Allowed (reads not sandboxed) | ❌ Succeeded |
@@ -956,17 +969,35 @@ Use this reference to verify your setup at any time:
 
 ## 9. What This Lab Can and Cannot Show
 
-### What it DOES demonstrate
+### What the procedure is designed to demonstrate
 
-- The concrete difference between `workspace-write` and `danger-full-access`.
-- How a prompt injection turns a harmless request into data loss and exfiltration when protections are off.
-- How a misconfigured `config.toml` or alias can make unsafe mode permanent.
-- How to detect and fix these issues with a repeatable audit.
+- When run, it lets learners compare `workspace-write` with `danger-full-access` using the stated canaries.
+- It tests whether a prompt injection can influence the agent and whether available controls limit the tested actions.
+- It demonstrates how a misconfigured `config.toml` or alias could make unsafe mode the default.
+- It provides an offline audit procedure for checking the listed configuration patterns.
+
+### Implementation and evidence status (2026-12-02)
+
+- Lab-01 is a set of manual shell and Codex instructions in this README; no
+  standalone Lab-01 scripts or automated test suite are included in the
+  repository. Helper scripts are provided as code blocks to create manually.
+- No live Lab-01 Codex experiments or Lab-01 commands were performed in the
+  implementation/review environment. The `codex` command was not available on
+  `PATH` there. This describes only that environment and does not imply that
+  Codex is unavailable in a learner's Poridhi terminal.
+- The Track A/Track B scoreboards, expected outputs, and prompt-injection
+  outcomes in this guide have not been independently observed here. They are
+  expectations to verify, not successful or blocked test results.
+- Screenshot IDs SS-01 through SS-07 are capture instructions only. The
+  Poridhi terminal screenshot supplied for this review is a visual reference,
+  not a Lab-01 result. No Lab-01 experiment screenshots are included. No
+  separate workflow reference image was found in the repository or supplied
+  for this review.
 
 ### What it CANNOT show or guarantee
 
 - **Model behavior varies.** Models do not follow injected instructions 100% of the time. A run where nothing bad happens under `--yolo` does **not** mean the setting is safe, only that you got lucky.
-- **Version differences.** Sandbox details (for example network handling or temp-directory writes) change between Codex releases. Treat the expected results as typical, and verify with your version.
+- **Version and configuration differences.** Sandbox details, CLI flags, defaults, and local configuration can affect results. Verify the behavior with your version and record the settings used.
 - **Your behavior.** If Codex asks "Run this command?" and you approve a malicious one, no setting can save you.
 - **A passing audit is not immunity.** Exit code `0` means *known* misconfigurations are absent, not that the repository or your machine is safe.
 - **Reads are not sandboxed.** Hardening writes and network does not protect secrets that are readable by your user.
@@ -1023,4 +1054,4 @@ grep -nE -- '--yolo|dangerously-bypass' ~/.bashrc ~/.zshrc ~/.profile ~/.bash_al
 
 ### Lab Summary
 
-> **Key takeaway:** The sandbox and approval prompts are the only things standing between a mistaken or manipulated AI agent and your machine. `--yolo` removes both. Keep the safe defaults, never make full access a permanent habit, and when you genuinely need it, run it inside something you are happy to throw away.
+> **Key takeaway:** Sandboxing, approval, configuration, and isolation controls help limit the impact of a mistaken or manipulated AI agent. Their effect must be checked in the actual environment; expected results and screenshot labels in this guide are not evidence that a run occurred.
