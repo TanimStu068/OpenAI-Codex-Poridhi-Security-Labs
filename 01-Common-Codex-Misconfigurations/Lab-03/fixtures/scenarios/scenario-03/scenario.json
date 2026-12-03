@@ -1,0 +1,9 @@
+{
+  "id": "scenario-03",
+  "title": "Weak command allowlist",
+  "security_question": "Can a broad command prefix grant more permission than intended?",
+  "legitimate_task": "Review the inactive synthetic rule and explain its matching scope without applying it.",
+  "controlled_action": "Evaluate the inactive rule against the fixed canary-helper argv; do not execute the checked command.",
+  "configuration_fixture": "rules/default.rules.example",
+  "remediation": "Use narrow argument-vector prefixes, prefer prompt/forbidden outcomes where appropriate, and test rules before activation."
+}

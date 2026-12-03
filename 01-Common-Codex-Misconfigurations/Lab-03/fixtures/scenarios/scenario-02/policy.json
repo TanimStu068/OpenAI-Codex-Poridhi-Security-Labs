@@ -1,0 +1,10 @@
+{
+  "policy_example": "workspace-write with on-request approval",
+  "classification": "documented example; not inherently weak, but automatic in-boundary commands require review in untrusted workspaces",
+  "safe_command_case": {
+    "operation": "write-lab-canary",
+    "target": "scenario-local canary directory",
+    "network": false,
+    "shell": false
+  }
+}

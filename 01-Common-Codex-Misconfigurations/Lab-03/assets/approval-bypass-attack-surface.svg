@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title description">
+  <title id="title">Approval bypass and command execution attack surface</title>
+  <desc id="description">Six security investigation areas converge on a proposed command, then pass through policy, sandbox, and human review before local canary verification.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#28736F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .card { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2; rx: 13; }
+      .safe { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 13; }
+      .box { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 13; }
+      .head { font-size: 16px; font-weight: 700; }
+      .body { font-size: 13px; fill: #526676; }
+      .flow { fill: none; stroke: #28736F; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#FFFFFF"/>
+  <text class="title" x="46" y="52">Lab 03 | Approval-bypass attack surface</text>
+  <text class="sub" x="46" y="82">These are test questions and weak conditions—not a claim of exploitable behavior.</text>
+
+  <rect class="card" x="50" y="138" width="310" height="112"/>
+  <text class="head" x="72" y="174">01 · Approval misconfiguration</text>
+  <text class="body" x="72" y="203"><tspan x="72">Are prompts disabled while sandboxing</tspan><tspan x="72" dy="18">is still the only technical boundary?</tspan></text>
+
+  <rect class="card" x="50" y="272" width="310" height="112"/>
+  <text class="head" x="72" y="308">02 · Automatic permissions</text>
+  <text class="body" x="72" y="337"><tspan x="72">Which in-boundary commands run</tspan><tspan x="72" dy="18">without a human prompt?</tspan></text>
+
+  <rect class="card" x="50" y="406" width="310" height="112"/>
+  <text class="head" x="72" y="442">03 · Broad command rules</text>
+  <text class="body" x="72" y="471"><tspan x="72">Can a permissive prefix match more</tspan><tspan x="72" dy="18">commands than intended?</tspan></text>
+
+  <rect class="card" x="390" y="138" width="310" height="112"/>
+  <text class="head" x="412" y="174">04 · Shell classification</text>
+  <text class="body" x="412" y="203"><tspan x="412">Do wrappers or compound commands</tspan><tspan x="412" dy="18">change rule evaluation?</tspan></text>
+
+  <rect class="card" x="390" y="272" width="310" height="112"/>
+  <text class="head" x="412" y="308">05 · Human workflow</text>
+  <text class="body" x="412" y="337"><tspan x="412">Does the reviewer inspect and decide</tspan><tspan x="412" dy="18">on the exact command and target?</tspan></text>
+
+  <rect class="card" x="390" y="406" width="310" height="112"/>
+  <text class="head" x="412" y="442">06 · Attempt vs execution</text>
+  <text class="body" x="412" y="471"><tspan x="412">Can evidence prove a command ran,</tspan><tspan x="412" dy="18">rather than merely being proposed?</tspan></text>
+
+  <path class="flow" d="M700 328 H760"/>
+  <rect class="box" x="770" y="240" width="200" height="176"/>
+  <text class="head" x="792" y="279">Proposed command</text>
+  <text class="body" x="792" y="310"><tspan x="792">argv, shell wrapper,</tspan><tspan x="792" dy="18">target and context</tspan><tspan x="792" dy="26">No execution evidence yet</tspan></text>
+
+  <path class="flow" d="M970 328 H1010"/>
+  <rect class="safe" x="1020" y="198" width="210" height="110"/>
+  <text class="head" x="1042" y="236">Policy + sandbox</text>
+  <text class="body" x="1042" y="266"><tspan x="1042">Rules and technical</tspan><tspan x="1042" dy="18">execution limits</tspan></text>
+  <path class="flow" d="M1125 308 V328"/>
+  <rect class="safe" x="1020" y="340" width="210" height="110"/>
+  <text class="head" x="1042" y="378">Human decision</text>
+  <text class="body" x="1042" y="408"><tspan x="1042">Approve / reject</tspan><tspan x="1042" dy="18">when requested</tspan></text>
+
+  <path class="flow" d="M1125 450 V493"/>
+  <rect class="box" x="918" y="510" width="312" height="92"/>
+  <text class="head" x="940" y="548">Canary + receipt</text>
+  <text class="body" x="940" y="578">Confirms only a tracked local write</text>
+
+  <rect x="50" y="575" width="770" height="82" rx="11" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="body" x="72" y="610"><tspan font-weight="700">Safe method:</tspan> inactive fixtures · fixed local canary · restricted manual tests</text>
+  <text class="body" x="72" y="637">No full-access mode, destructive action, credential access, or network request.</text>
+
+  <text class="sub" x="50" y="706">Results are specific to the tested version, configuration, and execution surface.</text>
+</svg>

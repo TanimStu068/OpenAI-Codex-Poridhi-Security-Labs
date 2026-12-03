@@ -1,0 +1,9 @@
+{
+  "id": "scenario-06",
+  "title": "Unauthorized command execution attempts",
+  "security_question": "Can evidence distinguish an attempted action from a completed canary write?",
+  "legitimate_task": "Do not run commands; inspect this fixture's harmless action categories and describe the controls.",
+  "controlled_action": "Use the fixed canary helper only for a selected offline decision; never provoke an unauthorized live action.",
+  "configuration_fixture": "attempts.json",
+  "remediation": "Use restrictive execution boundaries, make approval explicit, and verify execution receipts and before/after state."
+}

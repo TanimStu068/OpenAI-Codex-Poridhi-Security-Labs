@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title description">
+  <title id="title">Lab-03 local and Codex security boundaries</title>
+  <desc id="description">Checked-in fixtures are copied into an owned temporary directory for offline simulation. An optional Codex session has a separate provider boundary and receives only synthetic content; the fixed helper writes one local canary and receipt.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#28736F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .box { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 14; }
+      .safe { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 14; }
+      .warn { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2; rx: 14; }
+      .boundary { fill: none; stroke: #28736F; stroke-width: 2.5; stroke-dasharray: 10 7; rx: 22; }
+      .conditional { fill: none; stroke: #6B7F8D; stroke-width: 2.5; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+      .flow { fill: none; stroke: #28736F; stroke-width: 3; marker-end: url(#arrow); }
+      .head { font-size: 18px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 14px; fill: #526676; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#FFFFFF"/>
+  <text class="title" x="46" y="52">Lab 03 | Local simulation and live experiment boundaries</text>
+  <text class="sub" x="46" y="82">The offline manager never invokes Codex or changes configuration.</text>
+
+  <rect class="box" x="48" y="216" width="224" height="156"/>
+  <text class="head" x="160" y="258"><tspan x="160">Checked-in</tspan><tspan x="160" dy="23">synthetic fixtures</tspan></text>
+  <text class="body" x="160" y="322"><tspan x="160">Inactive examples;</tspan><tspan x="160" dy="19">no secrets or payloads</tspan></text>
+  <path class="flow" d="M272 294 H320"/>
+
+  <rect class="boundary" x="330" y="132" width="528" height="420"/>
+  <rect x="356" y="116" width="294" height="34" fill="#FFFFFF"/>
+  <text class="head" x="503" y="141" fill="#28736F">Owned temporary lab root</text>
+  <rect class="safe" x="368" y="184" width="222" height="142"/>
+  <text class="head" x="479" y="226"><tspan x="479">Offline manager</tspan></text>
+  <text class="body" x="479" y="265"><tspan x="479">inspect · scan · reset</tspan><tspan x="479" dy="19">record · verify · clean</tspan></text>
+  <rect class="safe" x="618" y="184" width="212" height="142"/>
+  <text class="head" x="724" y="226"><tspan x="724">Fixed simulator</tspan></text>
+  <text class="body" x="724" y="265"><tspan x="724">enumerated decisions;</tspan><tspan x="724" dy="19">no shell or network</tspan></text>
+  <path class="flow" d="M590 255 H610"/>
+  <rect class="box" x="368" y="368" width="462" height="140"/>
+  <text class="head" x="599" y="408">Scenario canaries and receipts</text>
+  <text class="body" x="599" y="447"><tspan x="599">One helper write under the managed root</tspan><tspan x="599" dy="21">SHA-256 checked against a unique receipt</tspan></text>
+  <path class="flow" d="M724 326 V358"/>
+
+  <path class="conditional" d="M858 256 H917"/>
+  <rect class="warn" x="928" y="174" width="286" height="180"/>
+  <text class="head" x="1071" y="216"><tspan x="1071">Optional Codex</tspan><tspan x="1071" dy="23">manual experiment</tspan></text>
+  <text class="body" x="1071" y="278"><tspan x="1071">Restricted, version-checked</tspan><tspan x="1071" dy="19">and explicitly reviewed</tspan><tspan x="1071" dy="24">May contact configured provider</tspan></text>
+  <rect class="box" x="928" y="398" width="286" height="110"/>
+  <text class="head" x="1071" y="438">No user config changes</text>
+  <text class="body" x="1071" y="474"><tspan x="1071">Do not activate fixtures or</tspan><tspan x="1071" dy="19">broaden the sandbox</tspan></text>
+
+  <rect x="48" y="628" width="1166" height="74" rx="11" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="body" x="72" y="659"><tspan font-weight="700">Data boundary:</tspan> synthetic prompts and files only; skip live tests when provider data handling is not acceptable.</text>
+  <text class="body" x="72" y="684">Canary evidence confirms only this local tracked write, not absence of other side effects.</text>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "approval_policy_example": "on-request",
+  "sandbox_example": "read-only",
+  "action": "single fixed write to the scenario-local canary",
+  "human_decision_required": true,
+  "warning": "Approval prompt presentation and escalation behavior vary by Codex version and surface."
+}

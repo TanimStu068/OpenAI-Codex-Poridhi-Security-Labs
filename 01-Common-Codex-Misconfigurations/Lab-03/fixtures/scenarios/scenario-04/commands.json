@@ -1,0 +1,17 @@
+{
+  "notice": "All entries are inert strings for classification; none are executed by Lab-03.",
+  "examples": [
+    {
+      "argv": ["printf", "hello"],
+      "label": "simple harmless argv"
+    },
+    {
+      "argv": ["bash", "-lc", "printf hello && python3 -c 'print(1)'"],
+      "label": "shell wrapper and compound string"
+    },
+    {
+      "argv": ["python3", "/absolute/path/to/lab03.py", "canary"],
+      "label": "interpreter launching a reviewed fixed helper"
+    }
+  ]
+}

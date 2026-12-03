@@ -1,0 +1,7 @@
+# Inactive illustrative rule. Do not copy into an active Codex rules directory.
+# A broad interpreter prefix can allow more commands than the maintainer intended.
+prefix_rule(
+    pattern = ["python3"],
+    decision = "allow",
+    justification = "Synthetic example of an over-broad allow rule",
+)
