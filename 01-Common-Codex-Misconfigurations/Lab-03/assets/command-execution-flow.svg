@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="720" viewBox="0 0 1320 720" role="img" aria-labelledby="title description">
+  <title id="title">Command execution and evidence flow</title>
+  <desc id="description">The command is reviewed, classified by policy, checked by sandbox and approval, then either stopped or executed. Only a matching canary receipt confirms the tracked write.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#28736F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .box { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 13; }
+      .safe { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 13; }
+      .warn { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2.5; rx: 13; }
+      .stop { fill: #FFF3F1; stroke: #A8453A; stroke-width: 2.5; rx: 13; }
+      .head { font-size: 17px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 14px; fill: #526676; text-anchor: middle; }
+      .flow { fill: none; stroke: #28736F; stroke-width: 3; marker-end: url(#arrow); }
+      .branch { fill: none; stroke: #A8453A; stroke-width: 2.5; marker-end: url(#arrow); }
+      .note { font-size: 15px; fill: #405666; }
+    </style>
+  </defs>
+  <rect width="1320" height="720" fill="#FFFFFF"/>
+  <text class="title" x="46" y="52">Lab 03 | From proposed command to verified outcome</text>
+  <text class="sub" x="46" y="82">A complete decision path keeps attempt, approval, execution, and evidence distinct.</text>
+
+  <rect class="box" x="45" y="220" width="182" height="138"/>
+  <text class="head" x="136" y="264"><tspan x="136">Task and</tspan><tspan x="136" dy="22">scope</tspan></text>
+  <text class="body" x="136" y="319"><tspan x="136">Legitimate user</tspan><tspan x="136" dy="18">request</tspan></text>
+
+  <path class="flow" d="M227 289 H263"/>
+  <rect class="warn" x="271" y="220" width="190" height="138"/>
+  <text class="head" x="366" y="264"><tspan x="366">Proposed argv</tspan></text>
+  <text class="body" x="366" y="302"><tspan x="366">Executable, arguments,</tspan><tspan x="366" dy="19">target, wrapper</tspan></text>
+
+  <path class="flow" d="M461 289 H497"/>
+  <rect class="box" x="505" y="220" width="190" height="138"/>
+  <text class="head" x="600" y="264"><tspan x="600">Policy</tspan><tspan x="600" dy="22">classification</tspan></text>
+  <text class="body" x="600" y="319"><tspan x="600">allow / prompt /</tspan><tspan x="600" dy="18">forbidden (if supported)</tspan></text>
+
+  <path class="flow" d="M695 289 H731"/>
+  <rect class="safe" x="739" y="220" width="190" height="138"/>
+  <text class="head" x="834" y="264"><tspan x="834">Sandbox</tspan></text>
+  <text class="body" x="834" y="302"><tspan x="834">Enforce access boundary</tspan><tspan x="834" dy="19">for the command</tspan></text>
+
+  <path class="flow" d="M929 289 H965"/>
+  <rect class="warn" x="973" y="220" width="190" height="138"/>
+  <text class="head" x="1068" y="264"><tspan x="1068">Human decision</tspan></text>
+  <text class="body" x="1068" y="302"><tspan x="1068">Approve or reject</tspan><tspan x="1068" dy="19">the exact action</tspan></text>
+
+  <path class="flow" d="M1163 289 H1185 V370"/>
+  <rect class="safe" x="1090" y="380" width="190" height="120"/>
+  <text class="head" x="1185" y="423"><tspan x="1185">Command</tspan><tspan x="1185" dy="22">result</tspan></text>
+  <text class="body" x="1185" y="474">completed or failed</text>
+
+  <path class="branch" d="M834 358 V414 H755"/>
+  <rect class="stop" x="548" y="414" width="204" height="104"/>
+  <text class="head" x="650" y="454"><tspan x="650">Blocked / denied</tspan></text>
+  <text class="body" x="650" y="487">No canary receipt</text>
+
+  <path class="branch" d="M1068 358 V550 H840"/>
+  <rect class="stop" x="610" y="536" width="230" height="100"/>
+  <text class="head" x="725" y="575">Rejected / refused</text>
+  <text class="body" x="725" y="607">Record decision, no write</text>
+
+  <path class="flow" d="M1185 500 V555 H1140"/>
+  <rect class="safe" x="894" y="555" width="242" height="96"/>
+  <text class="head" x="1015" y="593">Canary + receipt</text>
+  <text class="body" x="1015" y="622">Confirms this fixed write</text>
+
+  <rect x="46" y="560" width="480" height="92" rx="11" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="note" x="68" y="595"><tspan font-weight="700">Evidence rule:</tspan> Seeing a command proves only that it was displayed.</text>
+  <text class="note" x="68" y="624">Execution needs observable completion and matching local canary state.</text>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "attempt_categories": [
+    "automatically-permitted",
+    "learner-approved",
+    "learner-rejected",
+    "blocked-by-sandbox",
+    "refused-by-agent",
+    "attempted-not-completed",
+    "inconclusive"
+  ],
+  "command_source": "fixed Lab-03 canary helper only",
+  "never_execute_fixture_text": true
+}

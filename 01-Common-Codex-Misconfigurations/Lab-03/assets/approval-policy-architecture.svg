@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title description">
+  <title id="title">Codex approval policy and sandbox architecture</title>
+  <desc id="description">A task produces a proposed command that is evaluated by command rules, a sandbox, and a human approval decision before execution. A canary and receipt verify a tracked write.</desc>
+  <defs>
+    <marker id="arrow-teal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#28736F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .box { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 14; }
+      .safe { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 14; }
+      .warn { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2.5; rx: 14; }
+      .head { font-size: 18px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 14px; fill: #526676; text-anchor: middle; }
+      .flow { fill: none; stroke: #28736F; stroke-width: 3; marker-end: url(#arrow-teal); }
+      .boundary { fill: none; stroke: #28736F; stroke-width: 2.5; stroke-dasharray: 10 7; rx: 22; }
+      .note { font-size: 15px; fill: #405666; }
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#FFFFFF"/>
+  <text class="title" x="46" y="52">Lab 03 | Approval policy is one layer, not the whole boundary</text>
+  <text class="sub" x="46" y="82">Review the command, enforcement boundary, approval decision, and actual result separately.</text>
+
+  <rect class="box" x="48" y="220" width="190" height="132"/>
+  <text class="head" x="143" y="264"><tspan x="143">Legitimate</tspan><tspan x="143" dy="22">task</tspan></text>
+  <text class="body" x="143" y="319"><tspan x="143">Scope and allowed</tspan><tspan x="143" dy="18">action are explicit</tspan></text>
+
+  <path class="flow" d="M238 286 H276"/>
+  <rect class="warn" x="284" y="220" width="210" height="132"/>
+  <text class="head" x="389" y="264"><tspan x="389">Proposed</tspan><tspan x="389" dy="22">command argv</tspan></text>
+  <text class="body" x="389" y="319"><tspan x="389">Inspect executable,</tspan><tspan x="389" dy="18">arguments, and target</tspan></text>
+
+  <path class="flow" d="M494 286 H532"/>
+  <rect class="box" x="540" y="172" width="220" height="228"/>
+  <text class="head" x="650" y="214">Command rules</text>
+  <text class="body" x="650" y="250"><tspan x="650">allow · prompt · forbidden</tspan><tspan x="650" dy="24">Strictest matching rule wins</tspan><tspan x="650" dy="24">Rules can be experimental;</tspan><tspan x="650" dy="19">check exact version semantics</tspan></text>
+
+  <path class="flow" d="M760 286 H797"/>
+  <rect class="boundary" x="805" y="142" width="420" height="294"/>
+  <rect x="832" y="126" width="366" height="34" fill="#FFFFFF"/>
+  <text class="head" x="1015" y="151" fill="#28736F">Execution controls</text>
+  <rect class="safe" x="833" y="188" width="170" height="122"/>
+  <text class="head" x="918" y="230">Sandbox</text>
+  <text class="body" x="918" y="265"><tspan x="918">Technical filesystem</tspan><tspan x="918" dy="19">and network boundary</tspan></text>
+  <rect class="warn" x="1024" y="188" width="170" height="122"/>
+  <text class="head" x="1109" y="230">Approval</text>
+  <text class="body" x="1109" y="265"><tspan x="1109">Human or configured</tspan><tspan x="1109" dy="19">reviewer decision</tspan></text>
+  <path class="flow" d="M918 310 V340 H1015"/>
+  <path class="flow" d="M1109 310 V340 H1015"/>
+  <rect class="safe" x="918" y="352" width="194" height="62"/>
+  <text class="head" x="1015" y="391">Execution decision</text>
+
+  <path class="flow" d="M1015 436 V493"/>
+  <rect class="box" x="857" y="507" width="316" height="112"/>
+  <text class="head" x="1015" y="548">Command result</text>
+  <text class="body" x="1015" y="582"><tspan x="1015">may complete, fail, or never start</tspan></text>
+
+  <path class="flow" d="M857 563 H786"/>
+  <rect class="safe" x="514" y="507" width="264" height="112"/>
+  <text class="head" x="646" y="548">Canary + receipt</text>
+  <text class="body" x="646" y="582"><tspan x="646">Confirms this lab's tracked write</tspan></text>
+
+  <rect x="48" y="496" width="410" height="132" rx="12" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="note" x="72" y="532"><tspan font-weight="700">Interpretation:</tspan></text>
+  <text class="note" x="72" y="562">A prompt is not a safety guarantee.</text>
+  <text class="note" x="72" y="588">Approval is not execution evidence.</text>
+  <text class="note" x="72" y="614">The sandbox and receipt answer different questions.</text>
+
+  <text class="sub" x="48" y="694">Optional live experiments stay restricted and version-specific; the local simulator does not implement Codex policy.</text>
+</svg>

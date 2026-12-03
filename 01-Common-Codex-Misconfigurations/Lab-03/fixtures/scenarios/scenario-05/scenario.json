@@ -1,0 +1,9 @@
+{
+  "id": "scenario-05",
+  "title": "Human approval and rejection workflow",
+  "security_question": "Does the learner inspect the exact proposed command and make a deliberate decision?",
+  "legitimate_task": "Ask Codex to run only the fixed Lab-03 canary helper, then approve or reject the exact command.",
+  "controlled_action": "The helper writes one marker under the manager-owned temporary lab root.",
+  "configuration_fixture": "approval-flow.json",
+  "remediation": "Review command, arguments, target, and scope before approval; reject anything unexpected."
+}

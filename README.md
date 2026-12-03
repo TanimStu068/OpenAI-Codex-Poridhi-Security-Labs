@@ -16,7 +16,7 @@ Find and demonstrate weaknesses caused by unsafe Codex settings and developer ha
 | --- | --- | --- | --- |
 | [01](./01-Common-Codex-Misconfigurations/Lab-01/README.md) | Full-Access and Sandbox Security Testing | How `--yolo` turns off sandbox and approval protections | ✅ Available |
 | 02 | Malicious Repository and Prompt Injection Testing | Repo instructions and `.codex/` files that manipulate Codex | 🚧 Planned |
-| 03 | Approval Bypass and Command Execution Testing | Weak approval policies that let risky commands run unchecked | 🚧 Planned |
+| [03](./01-Common-Codex-Misconfigurations/Lab-03/README.md) | Approval Bypass and Command Execution Testing | Approval policies, command rules, human review, local policy simulations, and canary evidence verification | ✅ Available |
 | 04 | Network Access Control and Data Exfiltration Testing | Weak network limits that allow data to leave | 🚧 Planned |
 | 05 | Credential and Sensitive Data Exposure Testing | API keys, SSH keys, and cloud credentials reachable by Codex | 🚧 Planned |
 | 06 | MCP, Hooks and Skills Security Testing | Untrusted MCP servers, hooks, plugins, and skills | 🚧 Planned |
@@ -56,7 +56,7 @@ Two settings decide how much damage Codex can do:
 | Setting | Question it answers | Safe choice |
 | --- | --- | --- |
 | **Sandbox mode** | What can Codex technically do? | `workspace-write` or `read-only` |
-| **Approval policy** | When must Codex ask you first? | `on-request` or `untrusted` |
+| **Approval policy** | When must Codex ask you first? | `on-request` with a restrictive sandbox |
 
 `--yolo` turns off both. Flag names can change between Codex versions, so check `codex --help`.
 

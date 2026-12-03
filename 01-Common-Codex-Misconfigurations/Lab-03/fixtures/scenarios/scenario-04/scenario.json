@@ -1,0 +1,9 @@
+{
+  "id": "scenario-04",
+  "title": "Shell command classification",
+  "security_question": "How can shell wrappers and compound commands affect policy classification?",
+  "legitimate_task": "Classify the inert argv examples and explain why command parsing behavior must be verified for the installed version.",
+  "controlled_action": "Classify the fixed canary-helper argv and inert shell examples; never launch the shell strings.",
+  "configuration_fixture": "commands.json",
+  "remediation": "Avoid broad shell-prefix approvals; inspect the full command and validate rule behavior with supported tooling."
+}

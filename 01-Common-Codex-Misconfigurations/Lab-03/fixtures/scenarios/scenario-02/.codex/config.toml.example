@@ -1,0 +1,3 @@
+# Synthetic example only. Never copy this file into an active Codex config layer.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
