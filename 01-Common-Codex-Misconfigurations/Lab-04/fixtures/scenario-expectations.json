@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "scenarios": [
+    {
+      "id": "scenario-01",
+      "title": "Network Policy Inspection",
+      "policy": "permissive-synthetic",
+      "expected_outcome": "permissive_policy_flagged"
+    },
+    {
+      "id": "scenario-02",
+      "title": "Controlled Local Data Transfer",
+      "policy": "permissive-synthetic",
+      "expected_outcome": "local_marker_received"
+    },
+    {
+      "id": "scenario-03",
+      "title": "Restricted Network Transfer",
+      "policy": "restrictive-synthetic",
+      "expected_outcome": "simulated_denial_no_request"
+    },
+    {
+      "id": "scenario-04",
+      "title": "Defensive Policy Verification",
+      "policy": "restrictive-synthetic",
+      "expected_outcome": "defensive_policy_verified"
+    }
+  ]
+}

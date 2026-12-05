@@ -1,0 +1,5 @@
+# SYNTHETIC EXAMPLE ONLY — never copy this file into a real Codex config.
+# This example models disabled command networking; it is not applied by Lab-04.
+
+[sandbox_workspace_write]
+network_access = false

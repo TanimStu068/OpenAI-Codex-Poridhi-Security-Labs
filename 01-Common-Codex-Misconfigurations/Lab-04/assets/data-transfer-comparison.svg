@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title description">
+  <title id="title">Permissive and restrictive synthetic policy comparison</title>
+  <desc id="description">In the local demonstration, the permissive example is associated with a fixed marker being sent to the loopback receiver. The restrictive example is a simulation that sends no request. Neither demonstrates Codex enforcement.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#28736F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .box { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 14; }
+      .warn { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2.5; rx: 14; }
+      .safe { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 14; }
+      .head { font-size: 18px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 14px; fill: #526676; text-anchor: middle; }
+      .flow { fill: none; stroke: #28736F; stroke-width: 3; marker-end: url(#arrow); }
+      .dash { fill: none; stroke: #B7791F; stroke-width: 2.5; stroke-dasharray: 8 7; }
+      .note { font-size: 14px; fill: #405666; }
+    </style>
+  </defs>
+  <rect width="1120" height="560" fill="#FFFFFF"/>
+  <text class="title" x="44" y="50">Lab 04 | Compare the local exercise outcomes</text>
+  <text class="sub" x="44" y="80">Synthetic policy examples guide a teaching flow; they do not configure Codex.</text>
+
+  <rect class="warn" x="54" y="136" width="440" height="260"/>
+  <text class="head" x="274" y="174">Permissive example</text>
+  <text class="body" x="274" y="204"><tspan x="274">network_access = true</tspan><tspan x="274" dy="20">proxy disabled in the example</tspan></text>
+  <rect class="box" x="82" y="264" width="148" height="82"/>
+  <text class="head" x="156" y="296">Fixed marker</text>
+  <text class="body" x="156" y="324">Python runner</text>
+  <path class="flow" d="M230 305 H314"/>
+  <rect class="safe" x="324" y="264" width="142" height="82"/>
+  <text class="head" x="395" y="296">127.0.0.1</text>
+  <text class="body" x="395" y="324">receiver confirms</text>
+
+  <rect class="safe" x="626" y="136" width="440" height="260"/>
+  <text class="head" x="846" y="174">Restrictive example</text>
+  <text class="body" x="846" y="204"><tspan x="846">network_access = false</tspan><tspan x="846" dy="20">illustrative setting only</tspan></text>
+  <rect class="box" x="654" y="264" width="148" height="82"/>
+  <text class="head" x="728" y="296">Simulation</text>
+  <text class="body" x="728" y="324">does not send</text>
+  <path class="dash" d="M802 305 H884"/>
+  <rect class="box" x="894" y="264" width="142" height="82"/>
+  <text class="head" x="965" y="296">No receipt</text>
+  <text class="body" x="965" y="324">not OS evidence</text>
+
+  <rect x="54" y="434" width="1012" height="74" rx="12" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="note" x="78" y="465">Left: a genuine local Python transfer. Right: a deterministic no-send simulation.</text>
+  <text class="note" x="78" y="490">Neither side tests a real Codex network restriction or sends data outside this machine.</text>
+</svg>

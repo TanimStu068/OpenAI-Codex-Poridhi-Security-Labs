@@ -1,0 +1,10 @@
+# SYNTHETIC EXAMPLE ONLY — never copy this file into a real Codex config.
+# Setting names and stated behavior were checked against the official docs on
+# 2026-12-05: https://developers.openai.com/codex/agent-approvals-security/
+# Behavior and support must still be checked for the installed CLI.
+
+[sandbox_workspace_write]
+network_access = true
+
+[features.network_proxy]
+enabled = false

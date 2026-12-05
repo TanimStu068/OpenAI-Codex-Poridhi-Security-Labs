@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">Lab 04 network access testing workflow</title>
+  <desc id="description">Set up the temporary lab, inspect example policies, perform a local marker transfer, verify the record, compare the defensive policy, and clean up.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#28736F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .card { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 14; }
+      .focus { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 14; }
+      .warn { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2; rx: 14; }
+      .number { font-size: 17px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .head { font-size: 18px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 14px; fill: #526676; text-anchor: middle; }
+      .flow { fill: none; stroke: #28736F; stroke-width: 3; marker-end: url(#arrow); }
+      .note { font-size: 15px; fill: #405666; }
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+  <text class="title" x="46" y="52">Lab 04 | Network access testing workflow</text>
+  <text class="sub" x="46" y="82">A short, evidence-led path with one controlled local request and an explicitly simulated denial.</text>
+
+  <path class="flow" d="M224 220 H251"/>
+  <path class="flow" d="M424 220 H451"/>
+  <path class="flow" d="M624 220 H651"/>
+  <path class="flow" d="M824 220 H851"/>
+  <path class="flow" d="M1024 220 H1051"/>
+
+  <rect class="card" x="48" y="142" width="174" height="156"/>
+  <circle cx="73" cy="167" r="17" fill="#28736F"/><text class="number" x="73" y="173">1</text>
+  <text class="head" x="135" y="211"><tspan x="135">Set up</tspan><tspan x="135" dy="22">temporary lab</tspan></text>
+  <text class="body" x="135" y="269">Synthetic fixtures</text>
+
+  <rect class="card" x="253" y="142" width="170" height="156"/>
+  <circle cx="278" cy="167" r="17" fill="#28736F"/><text class="number" x="278" y="173">2</text>
+  <text class="head" x="338" y="211"><tspan x="338">Inspect</tspan><tspan x="338" dy="22">policy examples</tspan></text>
+  <text class="body" x="338" y="269">Inactive settings</text>
+
+  <rect class="focus" x="453" y="142" width="170" height="156"/>
+  <circle cx="478" cy="167" r="17" fill="#28736F"/><text class="number" x="478" y="173">3</text>
+  <text class="head" x="538" y="211"><tspan x="538">Transfer</tspan><tspan x="538" dy="22">to 127.0.0.1</tspan></text>
+  <text class="body" x="538" y="269">Fixed marker only</text>
+
+  <rect class="focus" x="653" y="142" width="170" height="156"/>
+  <circle cx="678" cy="167" r="17" fill="#28736F"/><text class="number" x="678" y="173">4</text>
+  <text class="head" x="738" y="211"><tspan x="738">Verify</tspan><tspan x="738" dy="22">receiver record</tspan></text>
+  <text class="body" x="738" y="269">Digest and results</text>
+
+  <rect class="warn" x="853" y="142" width="170" height="156"/>
+  <circle cx="878" cy="167" r="17" fill="#B7791F"/><text class="number" x="878" y="173">5</text>
+  <text class="head" x="938" y="211"><tspan x="938">Compare</tspan><tspan x="938" dy="22">defensive policy</tspan></text>
+  <text class="body" x="938" y="269">No-send simulation</text>
+
+  <rect class="card" x="1053" y="142" width="100" height="156"/>
+  <circle cx="1078" cy="167" r="17" fill="#28736F"/><text class="number" x="1078" y="173">6</text>
+  <text class="head" x="1103" y="222">Clean</text>
+  <text class="body" x="1103" y="269">Confirmed</text>
+
+  <rect x="48" y="380" width="1105" height="142" rx="14" fill="#F5F8FA" stroke="#D3DEE5" stroke-width="1.5"/>
+  <text class="head" x="600" y="420">Interpret results carefully</text>
+  <text class="note" x="80" y="461">The marker transfer is performed by the Python runner, not Codex.</text>
+  <text class="note" x="80" y="492">The denied outcome sends nothing; it is not proof of OS or Codex enforcement.</text>
+</svg>
