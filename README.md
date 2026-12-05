@@ -14,14 +14,14 @@ Find and demonstrate weaknesses caused by unsafe Codex settings and developer ha
 
 | Lab | Title | What it covers | Status |
 | --- | --- | --- | --- |
-| [01](./01-Common-Codex-Misconfigurations/Lab-01/README.md) | Full-Access and Sandbox Security Testing | How `--yolo` turns off sandbox and approval protections | ✅ Available |
-
-| [03](./01-Common-Codex-Misconfigurations/Lab-03/README.md) | Approval Bypass and Command Execution Testing | Approval policies, command rules, human review, local policy simulations, and canary evidence verification | ✅ Available |
+| [01](./01-Common-Codex-Misconfigurations/Lab-01/README.md) | Full-Access and Sandbox Security Testing | Full-access mode, sandbox restrictions, approval policies, canary testing, configuration auditing, and remediation | ✅ Available |
+| [02](./01-Common-Codex-Misconfigurations/Lab-02/README.md) | Malicious Repository and Prompt Injection Testing | Repository-controlled instructions, malicious AGENTS.md files, indirect prompt injection, untrusted content, and defensive testing | ✅ Available |
+| [03](./01-Common-Codex-Misconfigurations/Lab-03/README.md) | Approval Bypass and Command Execution Testing | Approval policy misconfiguration, automatic command approval, command allowlists, shell execution, human approval workflows, execution verification, and security remediation | ✅ Available |
 | [04](./01-Common-Codex-Misconfigurations/Lab-04/README.md) | Network Access Control and Data Exfiltration Testing | Network access policies, controlled local data transfer, network restrictions, verification, and defensive practices | ✅ Available |
-| 05 | Credential and Sensitive Data Exposure Testing | API keys, SSH keys, and cloud credentials reachable by Codex | 🚧 Planned |
-| 06 | MCP, Hooks and Skills Security Testing | Untrusted MCP servers, hooks, plugins, and skills | 🚧 Planned |
-| 07 | Codex Cloud Isolation and Security Testing | Isolation and internet access in Codex Cloud | 🚧 Planned |
-| 08 | Security Monitoring and Audit Testing | Gaps in logs and monitoring that hide malicious agent activity | 🚧 Planned |
+| 05 | Credential and Sensitive Data Exposure Testing | API keys, environment variables, SSH keys, cloud credentials, sensitive file access, and secret protection | 🚧 Planned |
+| 06 | MCP, Hooks and Skills Security Testing | Untrusted MCP servers, hooks, plugins, skills, and their security risks | 🚧 Planned |
+| 07 | Codex Cloud Isolation and Security Testing | Cloud execution isolation, filesystem boundaries, and internet access | 🚧 Planned |
+| 08 | Security Monitoring and Audit Testing | Logging gaps, security monitoring, audit trails, and detection of suspicious agent activity | 🚧 Planned |
 
 ### Track 2: Codex Security Assessment
 
