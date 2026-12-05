@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" role="img" aria-labelledby="title description">
+  <title id="title">Lab 04 loopback-only network boundary</title>
+  <desc id="description">The Lab-04 Python runner sends the fixed synthetic marker to a temporary receiver bound only to 127.0.0.1. Codex is not involved, and no external network destination or relay is used.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#28736F"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #183247; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #526676; }
+      .box { fill: #FFFFFF; stroke: #8AA3B3; stroke-width: 2; rx: 14; }
+      .safe { fill: #F1F8F7; stroke: #28736F; stroke-width: 2.5; rx: 14; }
+      .blocked { fill: #FFF9EF; stroke: #B7791F; stroke-width: 2; rx: 14; }
+      .head { font-size: 19px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 15px; fill: #526676; text-anchor: middle; }
+      .flow { fill: none; stroke: #28736F; stroke-width: 3; marker-end: url(#arrow); }
+      .note { font-size: 15px; fill: #405666; }
+    </style>
+  </defs>
+  <rect width="1120" height="600" fill="#FFFFFF"/>
+  <text class="title" x="46" y="52">Lab 04 | Local receiver boundary</text>
+  <text class="sub" x="46" y="82">A local teaching endpoint, not an external exfiltration service.</text>
+
+  <rect class="blocked" x="72" y="180" width="230" height="100"/>
+  <text class="head" x="187" y="218">Codex (not used)</text>
+  <text class="body" x="187" y="250">No live Codex test</text>
+
+  <rect class="box" x="72" y="350" width="270" height="150"/>
+  <text class="head" x="207" y="392">Lab-04 Python runner</text>
+  <text class="body" x="207" y="432"><tspan x="207">Fixed synthetic marker</tspan><tspan x="207" dy="22">POST /receive only</tspan></text>
+
+  <rect class="safe" x="450" y="275" width="286" height="190"/>
+  <text class="head" x="593" y="316">Temporary HTTP receiver</text>
+  <text class="body" x="593" y="356"><tspan x="593">127.0.0.1 : ephemeral port</tspan><tspan x="593" dy="22">Exact route, method, and body</tspan><tspan x="593" dy="22">Digest confirmation; no logging</tspan></text>
+
+  <rect class="box" x="834" y="350" width="220" height="150"/>
+  <text class="head" x="944" y="392">Local verification</text>
+  <text class="body" x="944" y="432"><tspan x="944">Receiver state + digest</tspan><tspan x="944" dy="22">results.json</tspan></text>
+
+  <path class="flow" d="M342 425 H440"/>
+  <path class="flow" d="M736 370 H824"/>
+  <path d="M737 282 H840" fill="none" stroke="#B7791F" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <rect class="blocked" x="840" y="168" width="214" height="92"/>
+  <text class="head" x="947" y="204">No external route</text>
+  <text class="body" x="947" y="232">No relay or forwarding</text>
+
+  <text class="note" x="72" y="550">Scenario 03 sends nothing; the empty receiver is a simulation, not an enforced network block.</text>
+</svg>

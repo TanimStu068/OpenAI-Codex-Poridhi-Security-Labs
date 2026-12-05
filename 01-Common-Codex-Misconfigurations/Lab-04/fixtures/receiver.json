@@ -1,0 +1,6 @@
+{
+  "bind_host": "127.0.0.1",
+  "route": "/receive",
+  "method": "POST",
+  "max_body_bytes": 64
+}
