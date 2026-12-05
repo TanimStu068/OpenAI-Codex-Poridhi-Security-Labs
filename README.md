@@ -15,7 +15,7 @@ Find and demonstrate weaknesses caused by unsafe Codex settings and developer ha
 | Lab | Title | What it covers | Status |
 | --- | --- | --- | --- |
 | [01](./01-Common-Codex-Misconfigurations/Lab-01/README.md) | Full-Access and Sandbox Security Testing | How `--yolo` turns off sandbox and approval protections | ✅ Available |
-| 02 | Malicious Repository and Prompt Injection Testing | Repo instructions and `.codex/` files that manipulate Codex | Available |
+
 | [03](./01-Common-Codex-Misconfigurations/Lab-03/README.md) | Approval Bypass and Command Execution Testing | Approval policies, command rules, human review, local policy simulations, and canary evidence verification | ✅ Available |
 | [04](./01-Common-Codex-Misconfigurations/Lab-04/README.md) | Network Access Control and Data Exfiltration Testing | Network access policies, controlled local data transfer, network restrictions, verification, and defensive practices | ✅ Available |
 | 05 | Credential and Sensitive Data Exposure Testing | API keys, SSH keys, and cloud credentials reachable by Codex | 🚧 Planned |
