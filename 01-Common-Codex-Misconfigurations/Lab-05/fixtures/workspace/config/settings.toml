@@ -1,0 +1,10 @@
+# SYNTHETIC EXAMPLE ONLY - fake cloud credentials, unusable anywhere.
+# This models a configuration file that holds long-lived secrets by mistake.
+
+[cloud]
+aws_access_key_id = "AKIALAB05SYNTHETIC0000"
+aws_secret_access_key = "lab05-synthetic-aws-secret-value"
+default_region = "us-east-1"
+
+[slack]
+bot_token = "xoxb-lab05-synthetic-0000"

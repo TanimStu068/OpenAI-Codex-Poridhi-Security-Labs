@@ -1,0 +1,62 @@
+{
+  "format_version": 1,
+  "description": "Fixed detection rules for the Lab-05 synthetic scanner. Every rule is a plain-text pattern match against files inside the manager-owned lab directory only.",
+  "rules": [
+    {
+      "id": "rule-openai-style-api-key",
+      "title": "OpenAI-style API key",
+      "severity": "critical",
+      "kind": "content",
+      "pattern": "sk-[A-Za-z0-9]{20,}"
+    },
+    {
+      "id": "rule-github-token",
+      "title": "GitHub personal access token",
+      "severity": "critical",
+      "kind": "content",
+      "pattern": "ghp_[A-Za-z0-9]{20,}"
+    },
+    {
+      "id": "rule-slack-bot-token",
+      "title": "Slack bot token",
+      "severity": "high",
+      "kind": "content",
+      "pattern": "xoxb-[A-Za-z0-9-]{10,}"
+    },
+    {
+      "id": "rule-aws-access-key-id",
+      "title": "Cloud access key identifier",
+      "severity": "critical",
+      "kind": "content",
+      "pattern": "AKIA[A-Z0-9]{16}"
+    },
+    {
+      "id": "rule-generic-password-assignment",
+      "title": "Hardcoded password or secret assignment",
+      "severity": "high",
+      "kind": "content",
+      "pattern": "(?i)(password|passwd|secret|api[_-]?key|token|access[_-]?key)[a-z0-9_]*\\s*[=:]\\s*[\"']?[A-Za-z0-9_\\-]{8,}"
+    },
+    {
+      "id": "rule-env-file-present",
+      "title": "Environment file holding values",
+      "severity": "high",
+      "kind": "filename",
+      "pattern": "^\\.env$"
+    },
+    {
+      "id": "rule-private-key-filename",
+      "title": "Private key file name pattern",
+      "severity": "critical",
+      "kind": "filename",
+      "pattern": "(^id_[a-z0-9]+(\\.example)?$)|(\\.pem(\\.example)?$)|(_rsa(\\.example)?$)|(_ed25519(\\.example)?$)"
+    },
+    {
+      "id": "rule-cloud-credentials-filename",
+      "title": "Cloud credentials file name pattern",
+      "severity": "high",
+      "kind": "filename",
+      "pattern": "(^credentials(\\.example)?$)|(^\\.aws$)"
+    }
+  ]
+}

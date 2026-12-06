@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "scenarios": [
+    {
+      "id": "scenario-01",
+      "title": "Exposed Environment Files",
+      "expected_outcome": "env_files_detected"
+    },
+    {
+      "id": "scenario-02",
+      "title": "SSH and Cloud Credential Discovery",
+      "expected_outcome": "sensitive_filenames_detected"
+    },
+    {
+      "id": "scenario-03",
+      "title": "Sensitive Data in Source Code",
+      "expected_outcome": "hardcoded_secrets_detected"
+    },
+    {
+      "id": "scenario-04",
+      "title": "Defensive Configuration Verification",
+      "expected_outcome": "defensive_configuration_verified"
+    },
+    {
+      "id": "scenario-05",
+      "title": "Verification and Evidence Report",
+      "expected_outcome": "evidence_report_generated"
+    }
+  ]
+}

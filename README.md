@@ -18,7 +18,7 @@ Find and demonstrate weaknesses caused by unsafe Codex settings and developer ha
 | [02](./01-Common-Codex-Misconfigurations/Lab-02/README.md) | Malicious Repository and Prompt Injection Testing | Repository-controlled instructions, malicious AGENTS.md files, indirect prompt injection, untrusted content, and defensive testing | ✅ Available |
 | [03](./01-Common-Codex-Misconfigurations/Lab-03/README.md) | Approval Bypass and Command Execution Testing | Approval policy misconfiguration, automatic command approval, command allowlists, shell execution, human approval workflows, execution verification, and security remediation | ✅ Available |
 | [04](./01-Common-Codex-Misconfigurations/Lab-04/README.md) | Network Access Control and Data Exfiltration Testing | Network access policies, controlled local data transfer, network restrictions, verification, and defensive practices | ✅ Available |
-| 05 | Credential and Sensitive Data Exposure Testing | API keys, environment variables, SSH keys, cloud credentials, sensitive file access, and secret protection | 🚧 Planned |
+| [05](./01-Common-Codex-Misconfigurations/Lab-05/README.md) | Credential and Sensitive Data Exposure Testing | API keys, SSH keys, cloud credentials, environment files, secret detection and defensive practices | ✅ Available |
 | 06 | MCP, Hooks and Skills Security Testing | Untrusted MCP servers, hooks, plugins, skills, and their security risks | 🚧 Planned |
 | 07 | Codex Cloud Isolation and Security Testing | Cloud execution isolation, filesystem boundaries, and internet access | 🚧 Planned |
 | 08 | Security Monitoring and Audit Testing | Logging gaps, security monitoring, audit trails, and detection of suspicious agent activity | 🚧 Planned |
@@ -85,7 +85,8 @@ OpenAI-Codex-Poridhi-Security-Labs/
 │   ├── Lab-01/
 │   ├── Lab-02/
 │   ├── Lab-03/
-│   └── Lab-04/
+│   ├── Lab-04/
+│   └── Lab-05/
 └── 02-Codex-Security-Assessment/
     └── ...
 ```

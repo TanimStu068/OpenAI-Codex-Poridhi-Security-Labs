@@ -1,0 +1,13 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Lab-05 runs inside a temporary directory, but keep stray local output out
+# of the repository if a lab is interrupted before cleanup.
+codex-lab-05-*/
+results.json.tmp
+
+# Editor and OS noise
+.DS_Store
+*.swp

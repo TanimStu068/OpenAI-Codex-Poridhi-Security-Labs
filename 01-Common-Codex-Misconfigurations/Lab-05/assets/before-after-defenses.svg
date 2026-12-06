@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="600" viewBox="0 0 1180 600" role="img" aria-labelledby="title description">
+  <title id="title">Unsafe versus defensive credential handling</title>
+  <desc id="description">On the left, an unsafe project with hardcoded credentials, an unprotected environment file, and no .gitignore. On the right, a defensive project that reads environment variables, protects sensitive files, ships a safe .env.example, and follows secret-management practice.</desc>
+  <defs>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 26px; font-weight: 700; }
+      .head { font-size: 19px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 14px; fill: #5E7488; text-anchor: middle; }
+      .item { font-size: 15px; fill: #1B2C3A; }
+      .label { font-size: 15px; font-weight: 700; }
+      .risk { fill: #FFFBF2; stroke: #C08A2E; stroke-width: 1.8; rx: 14; }
+      .safe { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.8; rx: 14; }
+      .row-risk { fill: #FFFFFF; stroke: #E4CFA0; stroke-width: 1.3; rx: 8; }
+      .row-safe { fill: #FFFFFF; stroke: #B9D3D1; stroke-width: 1.3; rx: 8; }
+      .note { font-size: 14px; fill: #4C6070; }
+      .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; fill: #1B2C3A; }
+    </style>
+  </defs>
+  <rect width="1180" height="600" fill="#FFFFFF"/>
+  <text class="title" x="40" y="48">Unsafe versus defensive credential handling</text>
+
+  <rect class="risk" x="40" y="94" width="530" height="392"/>
+  <text class="head" x="305" y="130" fill="#B7791F">Unsafe</text>
+
+  <text class="label" x="66" y="170" fill="#B7791F">1. Hardcoded credentials</text>
+  <rect class="row-risk" x="66" y="182" width="478" height="52" rx="8"/>
+  <text class="mono" x="84" y="204">API_KEY = "sk-live-0000"</text>
+  <text class="body" x="305" y="226">Copied, forked, and committed with the code</text>
+
+  <text class="label" x="66" y="266" fill="#B7791F">2. Unprotected environment file</text>
+  <rect class="row-risk" x="66" y="278" width="478" height="52" rx="8"/>
+  <text class="mono" x="84" y="300">.env</text>
+  <text class="body" x="305" y="322">Real values stored beside the source</text>
+
+  <text class="label" x="66" y="362" fill="#B7791F">3. Missing .gitignore</text>
+  <rect class="row-risk" x="66" y="374" width="478" height="52" rx="8"/>
+  <text class="mono" x="84" y="396">no .gitignore entry</text>
+  <text class="body" x="305" y="418">Nothing stops a secret from being committed</text>
+
+  <text class="body" x="305" y="462">Deleting the file does not remove it from history</text>
+
+  <rect class="safe" x="610" y="94" width="530" height="392"/>
+  <text class="head" x="875" y="130" fill="#28736F">Defensive</text>
+
+  <text class="label" x="636" y="170" fill="#28736F">1. Environment variables</text>
+  <rect class="row-safe" x="636" y="182" width="478" height="52" rx="8"/>
+  <text class="mono" x="654" y="204">os.environ["API_KEY"]</text>
+  <text class="body" x="875" y="226">No value is written into the source tree</text>
+
+  <text class="label" x="636" y="266" fill="#28736F">2. Protected sensitive files</text>
+  <rect class="row-safe" x="636" y="278" width="478" height="52" rx="8"/>
+  <text class="mono" x="654" y="300">.gitignore + rotate</text>
+  <text class="body" x="875" y="322">Secret paths excluded and keys rotated</text>
+
+  <text class="label" x="636" y="362" fill="#28736F">3. Safe .env.example</text>
+  <rect class="row-safe" x="636" y="374" width="478" height="52" rx="8"/>
+  <text class="mono" x="654" y="396">API_KEY= (left empty)</text>
+  <text class="body" x="875" y="418">Templates committed, values kept locally</text>
+
+  <text class="label" x="636" y="452" fill="#28736F">4. Secret-management practice</text>
+  <text class="body" x="875" y="472">Short-lived, least-privilege credentials from a manager</text>
+
+  <rect x="40" y="506" width="1100" height="72" rx="12" fill="#F7FAFB" stroke="#DCE7EC" stroke-width="1.4"/>
+  <text class="note" x="64" y="536">Hiding a file is weaker than not storing the secret. A .gitignore rule cannot un-commit a value already written into a</text>
+  <text class="note" x="64" y="558">tracked source file, so the value has to move out of the repository in the first place.</text>
+</svg>

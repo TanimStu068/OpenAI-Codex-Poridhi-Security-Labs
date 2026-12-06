@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "description": "Defensive configuration used by Scenario 04. It models the habits that reduce accidental exposure: ignoring secret paths, shipping example files instead of real ones, and keeping secrets out of the agent workspace.",
+  "gitignore_entries": [
+    ".env",
+    ".env.*",
+    "!/.env.example",
+    "*.pem",
+    "id_rsa",
+    "id_rsa.example",
+    "id_ed25519",
+    "config/settings.toml",
+    "config/credentials.example",
+    "logs/",
+    "deploy/deploy.sh",
+    "deploy/id_rsa.example"
+  ],
+  "safe_example_files": [
+    ".env.example"
+  ],
+  "recommendations": [
+    "Add secret paths to .gitignore and commit a .env.example with empty values instead.",
+    "Keep real credentials outside the repository and outside the agent workspace.",
+    "Read configuration from environment variables or a secret manager at runtime.",
+    "Never pass a secret on a command line; it can reach shell history and process listings.",
+    "Do not write tokens into log files.",
+    "Rotate any credential that was committed, even after it is deleted from the history.",
+    "Prefer short-lived, least-privilege credentials over long-lived shared keys."
+  ]
+}

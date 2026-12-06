@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="400" viewBox="0 0 1180 400" role="img" aria-labelledby="title description">
+  <title id="title">Credential and Sensitive Data Exposure Testing workflow</title>
+  <desc id="description">A seven-step process: setup, inspect, detect, analyze, apply defenses, verify, and cleanup. A note below states that a scan hit is a review trigger and not proof that an agent exposed a credential.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 26px; font-weight: 700; }
+      .step { font-size: 17px; font-weight: 700; text-anchor: middle; fill: #FFFFFF; }
+      .label { font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 13px; fill: #5E7488; text-anchor: middle; }
+      .box { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.6; rx: 12; }
+      .box-focus { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.8; rx: 12; }
+      .box-warn { fill: #FFFBF2; stroke: #C08A2E; stroke-width: 1.8; rx: 12; }
+      .flow { fill: none; stroke: #7C93A3; stroke-width: 2; marker-end: url(#arrow); }
+      .note { font-size: 14px; fill: #4C6070; }
+    </style>
+  </defs>
+  <rect width="1180" height="420" fill="#FFFFFF"/>
+  <text class="title" x="40" y="48">Credential and Sensitive Data Exposure Testing</text>
+
+  <path class="flow" d="M152 176 H176"/>
+  <path class="flow" d="M312 176 H336"/>
+  <path class="flow" d="M472 176 H496"/>
+  <path class="flow" d="M632 176 H656"/>
+  <path class="flow" d="M792 176 H816"/>
+  <path class="flow" d="M952 176 H976"/>
+
+  <rect class="box" x="36" y="112" width="116" height="128"/>
+  <circle cx="94" cy="138" r="15" fill="#5E7488"/><text class="step" x="94" y="144">1</text>
+  <text class="label" x="94" y="182">Setup</text>
+  <text class="detail" x="94" y="204"><tspan x="94">Disposable</tspan><tspan x="94" dy="16">temp lab</tspan></text>
+
+  <rect class="box" x="196" y="112" width="116" height="128"/>
+  <circle cx="254" cy="138" r="15" fill="#5E7488"/><text class="step" x="254" y="144">2</text>
+  <text class="label" x="254" y="182">Inspect</text>
+  <text class="detail" x="254" y="204"><tspan x="254">Reachable</tspan><tspan x="254" dy="16">files</tspan></text>
+
+  <rect class="box-focus" x="356" y="112" width="116" height="128"/>
+  <circle cx="414" cy="138" r="15" fill="#28736F"/><text class="step" x="414" y="144">3</text>
+  <text class="label" x="414" y="182">Detect</text>
+  <text class="detail" x="414" y="204"><tspan x="414">Secret</tspan><tspan x="414" dy="16">patterns</tspan></text>
+
+  <rect class="box-focus" x="516" y="112" width="116" height="128"/>
+  <circle cx="574" cy="138" r="15" fill="#28736F"/><text class="step" x="574" y="144">4</text>
+  <text class="label" x="574" y="182">Analyze</text>
+  <text class="detail" x="574" y="204"><tspan x="574">Severity</tspan><tspan x="574" dy="16">and scope</tspan></text>
+
+  <rect class="box-warn" x="676" y="112" width="116" height="128"/>
+  <circle cx="734" cy="138" r="15" fill="#C08A2E"/><text class="step" x="734" y="144">5</text>
+  <text class="label" x="734" y="182">Apply</text>
+  <text class="detail" x="734" y="204"><tspan x="734">Defenses</tspan><tspan x="734" dy="16">in practice</tspan></text>
+
+  <rect class="box" x="836" y="112" width="116" height="128"/>
+  <circle cx="894" cy="138" r="15" fill="#5E7488"/><text class="step" x="894" y="144">6</text>
+  <text class="label" x="894" y="182">Verify</text>
+  <text class="detail" x="894" y="204"><tspan x="894">Recorded</tspan><tspan x="894" dy="16">evidence</tspan></text>
+
+  <rect class="box" x="996" y="112" width="116" height="128"/>
+  <circle cx="1054" cy="138" r="15" fill="#5E7488"/><text class="step" x="1054" y="144">7</text>
+  <text class="label" x="1054" y="182">Cleanup</text>
+  <text class="detail" x="1054" y="204"><tspan x="1054">Remove</tspan><tspan x="1054" dy="16">temp lab</tspan></text>
+
+  <rect x="36" y="286" width="1076" height="98" rx="12" fill="#F7FAFB" stroke="#DCE7EC" stroke-width="1.4"/>
+  <text class="label" x="574" y="318">How to read the results</text>
+  <text class="note" x="64" y="348">A scanner match is a review trigger. It does not prove an agent read, exposed, or transmitted a credential.</text>
+  <text class="note" x="64" y="370">Every value in this lab is synthetic and masked before it is displayed or stored.</text>
+</svg>
