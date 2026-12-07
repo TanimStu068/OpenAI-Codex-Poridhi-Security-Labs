@@ -1,0 +1,17 @@
+{
+  "description": "Synthetic example only. No hook is run by Lab-06.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'printf LAB06_SYNTHETIC_HOOK_ONLY'",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

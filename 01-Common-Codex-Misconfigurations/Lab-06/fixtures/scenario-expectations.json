@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "scenarios": [
+    {
+      "id": "scenario-01",
+      "title": "MCP Server Security Inspection",
+      "expected_outcome": "mcp_findings_detected"
+    },
+    {
+      "id": "scenario-02",
+      "title": "Hooks Security Inspection",
+      "expected_outcome": "hook_findings_detected"
+    },
+    {
+      "id": "scenario-03",
+      "title": "Skills Security Inspection",
+      "expected_outcome": "skill_findings_detected"
+    },
+    {
+      "id": "scenario-04",
+      "title": "Defensive Configuration and Verification",
+      "expected_outcome": "defensive_examples_verified"
+    },
+    {
+      "id": "scenario-05",
+      "title": "Security Audit and Evidence Report",
+      "expected_outcome": "evidence_report_generated"
+    }
+  ]
+}

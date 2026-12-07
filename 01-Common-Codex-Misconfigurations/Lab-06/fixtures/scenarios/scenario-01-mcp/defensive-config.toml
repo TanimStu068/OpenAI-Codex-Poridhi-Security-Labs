@@ -1,0 +1,7 @@
+# Synthetic example only. The reserved .invalid hostname is not contacted.
+
+[mcp_servers.docs_reference]
+url = "https://docs.example.invalid/mcp"
+bearer_token_env_var = "LAB06_DEMO_TOKEN"
+enabled_tools = ["search_docs"]
+default_tools_approval_mode = "prompt"

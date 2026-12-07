@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550" role="img" aria-labelledby="title description">
+  <title id="title">Unsafe and defensive component practices</title>
+  <desc id="description">A three-row comparison of unsafe and defensive MCP server, hook, and skill practices.</desc>
+  <defs>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .head { font-size: 17px; font-weight: 700; }
+      .component { font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 14px; fill: #4C6070; }
+      .risk { fill: #FFFBF2; stroke: #C08A2E; stroke-width: 1.6; rx: 10; }
+      .safe { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.6; rx: 10; }
+      .tag { fill: #EAF1F5; stroke: #C2D2DC; stroke-width: 1.4; rx: 10; }
+    </style>
+  </defs>
+  <rect width="1200" height="550" fill="#FFFFFF"/>
+  <text class="title" x="40" y="48">Security comparison</text>
+  <rect class="tag" x="40" y="82" width="170" height="52"/>
+  <text class="head" x="125" y="114" text-anchor="middle">Component</text>
+  <rect class="risk" x="230" y="82" width="445" height="52"/>
+  <text class="head" x="452" y="114" text-anchor="middle">Unsafe practice</text>
+  <rect class="safe" x="695" y="82" width="465" height="52"/>
+  <text class="head" x="927" y="114" text-anchor="middle">Defensive practice</text>
+
+  <rect class="tag" x="40" y="152" width="170" height="96"/>
+  <text class="component" x="125" y="207">MCP server</text>
+  <rect class="risk" x="230" y="152" width="445" height="96"/>
+  <text class="body" x="255" y="187">Trust a familiar name or unknown command;</text>
+  <text class="body" x="255" y="212">enable broad tools and forward extra variables.</text>
+  <rect class="safe" x="695" y="152" width="465" height="96"/>
+  <text class="body" x="720" y="187">Verify publisher and source; review tools;</text>
+  <text class="body" x="720" y="212">limit permissions and environment access.</text>
+
+  <rect class="tag" x="40" y="268" width="170" height="96"/>
+  <text class="component" x="125" y="323">Hooks</text>
+  <rect class="risk" x="230" y="268" width="445" height="96"/>
+  <text class="body" x="255" y="303">Enable commands without reading the handler;</text>
+  <text class="body" x="255" y="328">use broad matchers and unnecessary shell layers.</text>
+  <rect class="safe" x="695" y="268" width="465" height="96"/>
+  <text class="body" x="720" y="303">Review hook and referenced script; narrow</text>
+  <text class="body" x="720" y="328">the matcher and use the supported trust review.</text>
+
+  <rect class="tag" x="40" y="384" width="170" height="96"/>
+  <text class="component" x="125" y="439">Skills</text>
+  <rect class="risk" x="230" y="384" width="445" height="96"/>
+  <text class="body" x="255" y="419">Follow instructions that ask for secrets,</text>
+  <text class="body" x="255" y="444">override trusted guidance, or expand file access.</text>
+  <rect class="safe" x="695" y="384" width="465" height="96"/>
+  <text class="body" x="720" y="419">Read all instructions and references; keep</text>
+  <text class="body" x="720" y="444">the workflow explicit and within task scope.</text>
+  <text class="body" x="600" y="518" text-anchor="middle">These practices guide review; static examples do not prove runtime enforcement.</text>
+</svg>

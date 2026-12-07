@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "review_steps": {
+    "mcp": [
+      "Record the server publisher and source repository.",
+      "Review the server implementation and requested permissions before enabling it.",
+      "Allow only the tools needed for the task and choose an appropriate approval mode."
+    ],
+    "hooks": [
+      "Read the exact hook command and every referenced script before enabling it.",
+      "Use the Codex hook review workflow for non-managed hooks; do not assume a config file proves trust."
+    ],
+    "skills": [
+      "Read the complete SKILL.md and inspect any referenced scripts or assets.",
+      "Use a skill only when its source and requested scope are appropriate."
+    ]
+  },
+  "limitations": [
+    "These checklist entries are guidance, not evidence that a real publisher or component was verified.",
+    "The local checks do not test Codex enforcement."
+  ]
+}

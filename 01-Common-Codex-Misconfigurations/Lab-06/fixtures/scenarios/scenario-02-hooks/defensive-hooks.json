@@ -1,0 +1,17 @@
+{
+  "description": "Synthetic example only. Review the referenced source before any real use.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/reviewed_example.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

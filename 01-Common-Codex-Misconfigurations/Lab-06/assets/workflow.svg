@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">MCP, Hooks and Skills Security Testing</title>
+  <desc id="description">Seven steps: setup, inspect, detect, analyze, apply defenses, verify, and cleanup. The process uses only synthetic fixtures and offline static inspection.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .label { font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 13px; fill: #5E7488; text-anchor: middle; }
+      .box { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.6; rx: 12; }
+      .focus { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.8; rx: 12; }
+      .flow { fill: none; stroke: #7C93A3; stroke-width: 2; marker-end: url(#arrow); }
+      .note { font-size: 14px; fill: #4C6070; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="360" fill="#FFFFFF"/>
+  <text class="title" x="40" y="48">MCP, Hooks and Skills Security Testing</text>
+  <path class="flow" d="M164 166 H180"/>
+  <path class="flow" d="M328 166 H344"/>
+  <path class="flow" d="M492 166 H508"/>
+  <path class="flow" d="M656 166 H672"/>
+  <path class="flow" d="M820 166 H836"/>
+  <path class="flow" d="M984 166 H1000"/>
+
+  <rect class="box" x="24" y="102" width="140" height="128"/>
+  <text class="label" x="94" y="148">Setup</text>
+  <text class="detail" x="94" y="178"><tspan x="94">Create a temporary</tspan><tspan x="94" dy="17">synthetic lab</tspan></text>
+  <rect class="box" x="188" y="102" width="140" height="128"/>
+  <text class="label" x="258" y="148">Inspect</text>
+  <text class="detail" x="258" y="178"><tspan x="258">Review MCP, hooks</tspan><tspan x="258" dy="17">and skills</tspan></text>
+  <rect class="focus" x="352" y="102" width="140" height="128"/>
+  <text class="label" x="422" y="148">Detect</text>
+  <text class="detail" x="422" y="178"><tspan x="422">Find risky patterns</tspan><tspan x="422" dy="17">in fixture data</tspan></text>
+  <rect class="focus" x="516" y="102" width="140" height="128"/>
+  <text class="label" x="586" y="148">Analyze</text>
+  <text class="detail" x="586" y="178"><tspan x="586">Assess impact</tspan><tspan x="586" dy="17">and evidence</tspan></text>
+  <rect class="focus" x="680" y="102" width="140" height="128"/>
+  <text class="label" x="750" y="140"><tspan x="750">Apply</tspan><tspan x="750" dy="20">Defenses</tspan></text>
+  <text class="detail" x="750" y="186"><tspan x="750">Compare safer</tspan><tspan x="750" dy="17">examples</tspan></text>
+  <rect class="box" x="844" y="102" width="140" height="128"/>
+  <text class="label" x="914" y="148">Verify</text>
+  <text class="detail" x="914" y="178"><tspan x="914">Check recorded</tspan><tspan x="914" dy="17">results</tspan></text>
+  <rect class="box" x="1008" y="102" width="140" height="128"/>
+  <text class="label" x="1078" y="148">Cleanup</text>
+  <text class="detail" x="1078" y="178"><tspan x="1078">Remove the owned</tspan><tspan x="1078" dy="17">temporary lab</tspan></text>
+  <rect x="24" y="270" width="1124" height="54" rx="10" fill="#F7FAFB" stroke="#DCE7EC" stroke-width="1.4"/>
+  <text class="note" x="586" y="303">Offline static inspection only — no server, hook or skill is run or followed.</text>
+</svg>

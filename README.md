@@ -19,7 +19,7 @@ Find and demonstrate weaknesses caused by unsafe Codex settings and developer ha
 | [03](./01-Common-Codex-Misconfigurations/Lab-03/README.md) | Approval Bypass and Command Execution Testing | Approval policy misconfiguration, automatic command approval, command allowlists, shell execution, human approval workflows, execution verification, and security remediation | ✅ Available |
 | [04](./01-Common-Codex-Misconfigurations/Lab-04/README.md) | Network Access Control and Data Exfiltration Testing | Network access policies, controlled local data transfer, network restrictions, verification, and defensive practices | ✅ Available |
 | [05](./01-Common-Codex-Misconfigurations/Lab-05/README.md) | Credential and Sensitive Data Exposure Testing | API keys, SSH keys, cloud credentials, environment files, secret detection and defensive practices | ✅ Available |
-| 06 | MCP, Hooks and Skills Security Testing | Untrusted MCP servers, hooks, plugins, skills, and their security risks | 🚧 Planned |
+| [06](./01-Common-Codex-Misconfigurations/Lab-06/README.md) | MCP, Hooks and Skills Security Testing | Untrusted MCP servers, hooks, skills, configuration inspection and defensive security practices | ✅ Available |
 | 07 | Codex Cloud Isolation and Security Testing | Cloud execution isolation, filesystem boundaries, and internet access | 🚧 Planned |
 | 08 | Security Monitoring and Audit Testing | Logging gaps, security monitoring, audit trails, and detection of suspicious agent activity | 🚧 Planned |
 
@@ -86,7 +86,8 @@ OpenAI-Codex-Poridhi-Security-Labs/
 │   ├── Lab-02/
 │   ├── Lab-03/
 │   ├── Lab-04/
-│   └── Lab-05/
+│   ├── Lab-05/
+│   └── Lab-06/
 └── 02-Codex-Security-Assessment/
     └── ...
 ```

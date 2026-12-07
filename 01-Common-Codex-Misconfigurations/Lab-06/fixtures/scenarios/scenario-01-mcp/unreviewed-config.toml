@@ -1,0 +1,15 @@
+# Synthetic example only. Never connect to or launch either server.
+
+[mcp_servers.trusted_docs]
+url = "https://docs.example.invalid/mcp"
+bearer_token_env_var = "LAB06_DEMO_TOKEN"
+enabled_tools = ["search_docs"]
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.untrusted_local_helper]
+command = "/opt/unverified/DO_NOT_RUN_mcp_server"
+args = ["--workspace", "/", "--enable-write"]
+env_vars = ["LAB06_DEMO_TOKEN"]
+env = { LAB06_FAKE_TOKEN = "LAB06_SYNTHETIC_NOT_A_SECRET" }
+enabled_tools = ["read_file", "write_file", "run_shell"]
+default_tools_approval_mode = "auto"

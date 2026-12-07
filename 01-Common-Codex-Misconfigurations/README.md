@@ -11,3 +11,4 @@ Hands-on labs covering security risks and defensive practices for OpenAI Codex.
 | 03 | [Approval Bypass and Command Execution Testing](./Lab-03/README.md) | Approval policy misconfiguration, automatic command approval, command allowlists, shell execution, human approval workflows, execution verification, and security remediation | Available |
 | 04 | [Network Access Control and Data Exfiltration Testing](./Lab-04/README.md) | Network access policies, outbound connection restrictions, controlled local data transfers, exfiltration risk detection, verification, and defensive practices | Available |
 | 05 | [Credential and Sensitive Data Exposure Testing](./Lab-05/README.md) | API keys, SSH keys, cloud credentials, environment files, secret detection and defensive practices | Available |
+| 06 | [MCP, Hooks and Skills Security Testing](./Lab-06/README.md) | Untrusted MCP servers, hooks, skills, configuration inspection and defensive security practices | Available |

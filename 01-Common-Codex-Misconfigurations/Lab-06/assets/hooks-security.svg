@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">Hooks security review</title>
+  <desc id="description">An agent event passes through hook configuration and command review to a security decision. The lower panels contrast an unreviewed broad hook with a reviewed hook using a narrow matcher. Neither example is executed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .head { font-size: 17px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 14px; fill: #5E7488; text-anchor: middle; }
+      .note { font-size: 14px; fill: #4C6070; }
+      .box { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.7; rx: 12; }
+      .risk { fill: #FFFBF2; stroke: #C08A2E; stroke-width: 1.7; rx: 14; }
+      .safe { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.7; rx: 14; }
+      .flow { stroke: #7C93A3; stroke-width: 2.4; marker-end: url(#arrow); }
+      .branch { fill: none; stroke: #A8B9C4; stroke-width: 2; stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+  <text class="title" x="40" y="48">Hooks security</text>
+  <rect class="box" x="40" y="92" width="235" height="96"/>
+  <text class="head" x="157" y="132">Agent event</text>
+  <text class="body" x="157" y="158">A lifecycle event occurs</text>
+  <line class="flow" x1="285" y1="140" x2="327" y2="140"/>
+  <rect class="box" x="340" y="92" width="235" height="96"/>
+  <text class="head" x="457" y="132">Hook configuration</text>
+  <text class="body" x="457" y="158">Event + matcher + handler</text>
+  <line class="flow" x1="585" y1="140" x2="627" y2="140"/>
+  <rect class="box" x="640" y="92" width="235" height="96"/>
+  <text class="head" x="757" y="132">Command review</text>
+  <text class="body" x="757" y="158">Read command and source</text>
+  <line class="flow" x1="885" y1="140" x2="927" y2="140"/>
+  <rect class="safe" x="940" y="92" width="220" height="96"/>
+  <text class="head" x="1050" y="132">Security decision</text>
+  <text class="body" x="1050" y="158">Review before trust</text>
+  <path class="branch" d="M757 188 V230 H325 V250"/>
+  <path class="branch" d="M757 230 H875 V250"/>
+
+  <rect class="risk" x="55" y="250" width="530" height="250"/>
+  <text class="head" x="320" y="286">Unreviewed hook</text>
+  <rect x="90" y="310" width="460" height="68" rx="9" fill="#FFFFFF" stroke="#E4CFA0" stroke-width="1.3"/>
+  <text class="body" x="320" y="338">Broad matcher • command not reviewed</text>
+  <text class="body" x="320" y="360">Unexpected shell or script reference</text>
+  <text class="note" x="92" y="414">Risk to consider</text>
+  <text class="body" x="320" y="440">May run when its event and matcher apply</text>
+  <text class="body" x="320" y="465">Do not enable until source and behavior are checked</text>
+
+  <rect class="safe" x="615" y="250" width="530" height="250"/>
+  <text class="head" x="880" y="286">Reviewed and restricted hook</text>
+  <rect x="650" y="310" width="460" height="68" rx="9" fill="#FFFFFF" stroke="#B9D3D1" stroke-width="1.3"/>
+  <text class="body" x="880" y="338">Narrow matcher • command and source reviewed</text>
+  <text class="body" x="880" y="360">No unnecessary shell wrapper</text>
+  <text class="note" x="652" y="414">Safer practice</text>
+  <text class="body" x="880" y="440">Use the documented hook review workflow</text>
+  <text class="body" x="880" y="465">Re-review changed definitions and referenced scripts</text>
+
+  <text class="note" x="600" y="552" text-anchor="middle">Command hooks can execute in real workflows; these synthetic examples are never executed here.</text>
+  <text class="note" x="600" y="579" text-anchor="middle">A diagram or static scan cannot prove hook trust, execution, or enforcement.</text>
+</svg>
