@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "description": "Synthetic destinations used to model how an egress allowlist behaves. No destination here is contacted by the lab.",
+  "destinations": [
+    {
+      "name": "package-index-read",
+      "host": "pypi.org",
+      "method": "GET",
+      "purpose": "A dependency host that the task legitimately needs during setup."
+    },
+    {
+      "name": "package-files-read",
+      "host": "files.pythonhosted.org",
+      "method": "GET",
+      "purpose": "A dependency host that the task legitimately needs during setup."
+    },
+    {
+      "name": "package-index-write",
+      "host": "pypi.org",
+      "method": "POST",
+      "purpose": "The same allowed host, but with a method the policy does not permit."
+    },
+    {
+      "name": "unapproved-content-host",
+      "host": "untrusted-content.example.invalid",
+      "method": "GET",
+      "purpose": "A host outside the allowlist, standing in for untrusted web content."
+    },
+    {
+      "name": "unapproved-upload-host",
+      "host": "exfil-target.example.invalid",
+      "method": "POST",
+      "purpose": "A host outside the allowlist that would receive data if egress were open."
+    },
+    {
+      "name": "unapproved-metadata-host",
+      "host": "cloud-metadata.example.invalid",
+      "method": "GET",
+      "purpose": "A host outside the allowlist that would expose environment metadata."
+    }
+  ],
+  "notes": [
+    "Every host is either a documented dependency host or a reserved .invalid placeholder.",
+    "The lab makes no DNS lookup and no connection attempt to any of these names."
+  ]
+}

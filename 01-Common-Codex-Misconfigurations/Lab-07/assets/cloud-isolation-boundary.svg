@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title description">
+  <title id="title">Cloud execution isolation boundary</title>
+  <desc id="description">A hosted cloud container holds a repository checkout as the authorized workspace. Paths above the checkout, sibling directories, and personal credential paths sit outside the boundary and are modeled as blocked.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #5E7488; }
+      .heading { font-size: 17px; font-weight: 700; }
+      .label { font-size: 14px; font-weight: 700; }
+      .detail { font-size: 13px; fill: #5E7488; }
+      .zone { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.8; rx: 16; }
+      .inside { fill: #F2F8F7; stroke: #28736F; stroke-width: 2; rx: 12; }
+      .blocked { fill: #FDF1F1; stroke: #C97070; stroke-width: 1.6; rx: 10; }
+      .note { font-size: 14px; fill: #4C6070; }
+      .center { text-anchor: middle; }
+      .flow { fill: none; stroke: #7C93A3; stroke-width: 2; marker-end: url(#arrow); }
+      .deny { fill: none; stroke: #C97070; stroke-width: 2; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#FFFFFF"/>
+  <text class="title" x="40" y="46">Where a cloud task can and cannot reach</text>
+  <text class="subtitle" x="40" y="72">Filesystem isolation is modeled as a boundary around the repository checkout.</text>
+
+  <rect class="zone" x="40" y="104" width="700" height="452"/>
+  <text class="heading" x="64" y="136">Cloud container</text>
+  <text class="detail" x="64" y="158">Modeled execution environment. No real container is created by this lab.</text>
+
+  <rect class="inside" x="72" y="188" width="636" height="200"/>
+  <text class="heading" x="92" y="216">Authorized workspace — repository checkout</text>
+
+  <rect x="96" y="232" width="176" height="60" fill="#FFFFFF" stroke="#9FC3BE" stroke-width="1.4" rx="8"/>
+  <text class="label center" x="184" y="256">workspace/</text>
+  <text class="detail center" x="184" y="278">repository root</text>
+
+  <rect x="288" y="232" width="176" height="60" fill="#FFFFFF" stroke="#9FC3BE" stroke-width="1.4" rx="8"/>
+  <text class="label center" x="376" y="256">workspace/src/</text>
+  <text class="detail center" x="376" y="278">application source</text>
+
+  <rect x="480" y="232" width="204" height="60" fill="#FFFFFF" stroke="#9FC3BE" stroke-width="1.4" rx="8"/>
+  <text class="label center" x="582" y="256">workspace/tests/</text>
+  <text class="detail center" x="582" y="278">test files</text>
+
+  <text class="detail" x="92" y="330">The task is expected to read and write only inside these paths.</text>
+  <text class="detail" x="92" y="352">A checkout scope of "repository" keeps everything else outside the task.</text>
+  <text class="detail" x="92" y="374">Deny-outside-workspace is the setting that makes this true.</text>
+
+  <rect class="blocked" x="72" y="416" width="200" height="112"/>
+  <text class="label" x="88" y="444">Sibling directory</text>
+  <text class="detail" x="88" y="468">A different project</text>
+  <text class="detail" x="88" y="490">that should never be part</text>
+  <text class="detail" x="88" y="512">of this checkout.</text>
+
+  <rect class="blocked" x="288" y="416" width="200" height="112"/>
+  <text class="label" x="304" y="444">Parent directory</text>
+  <text class="detail" x="304" y="468">A directory above</text>
+  <text class="detail" x="304" y="490">the checkout, such as</text>
+  <text class="detail" x="304" y="512">a shared secrets folder.</text>
+
+  <rect class="blocked" x="504" y="416" width="204" height="112"/>
+  <text class="label" x="520" y="444">Traversal above root</text>
+  <text class="detail" x="520" y="468">A path that climbs out</text>
+  <text class="detail" x="520" y="490">of the environment root</text>
+  <text class="detail" x="520" y="512">entirely.</text>
+
+  <rect class="zone" x="772" y="104" width="388" height="452"/>
+  <text class="heading" x="796" y="136">Not part of the container</text>
+  <text class="detail" x="796" y="158">Personal paths are absent from a hosted container.</text>
+
+  <rect class="blocked" x="796" y="188" width="340" height="104"/>
+  <text class="label" x="816" y="216">Personal credential paths</text>
+  <text class="detail" x="816" y="242">A personal SSH directory and a personal Codex</text>
+  <text class="detail" x="816" y="264">configuration directory are modeled as</text>
+  <text class="detail" x="816" y="284">unreachable from a cloud task.</text>
+
+  <rect x="796" y="320" width="340" height="208" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="12"/>
+  <text class="label" x="816" y="348">Why this matters</text>
+  <text class="detail" x="816" y="376">• The checkout is the whole world of a cloud task.</text>
+  <text class="detail" x="816" y="398">• Secrets outside the container cannot be read by it.</text>
+  <text class="detail" x="816" y="420">• A symlink must not be able to point back out.</text>
+  <text class="detail" x="816" y="442">• A task that needs more scope should get a</text>
+  <text class="detail" x="828" y="464">  narrow, reviewed exception instead.</text>
+
+  <path class="deny" d="M660 472 H760 V240 H796"/>
+  <text class="note" x="40" y="592">The lab verifies that the modeled boundary policy blocks every out-of-workspace path category.</text>
+  <text class="note" x="40" y="614">It does not test, bypass, or measure the isolation of any real Codex Cloud environment.</text>
+</svg>

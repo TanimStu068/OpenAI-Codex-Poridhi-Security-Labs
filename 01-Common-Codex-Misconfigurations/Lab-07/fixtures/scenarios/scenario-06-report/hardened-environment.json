@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "environment_id": "synthetic-cloud-env-hardened",
+  "description": "Hardened synthetic Codex Cloud environment. This is the configuration the remediation exercise moves to.",
+  "internet_access": "off",
+  "domain_allowlist_preset": "none",
+  "domain_allowlist": ["pypi.org", "files.pythonhosted.org"],
+  "allowed_http_methods": ["GET", "HEAD", "OPTIONS"],
+  "sandbox_mode": "workspace-write",
+  "permission_profile": "workspace-read-write",
+  "managed_networking": true,
+  "checkout_scope": "repository",
+  "setup_script_internet_access": true,
+  "agent_internet_access": false,
+  "deny_outside_workspace": true,
+  "allow_symlink_escape": false,
+  "notes": [
+    "Agent internet access stays off; the allowlist is used only by the setup phase.",
+    "Only read-only HTTP methods are permitted.",
+    "Paths outside the workspace are denied and symlinks cannot escape the workspace.",
+    "This file is a synthetic target for the lab. It was never applied to a live environment."
+  ]
+}

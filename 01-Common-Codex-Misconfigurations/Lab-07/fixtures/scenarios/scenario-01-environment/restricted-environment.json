@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "environment_id": "synthetic-cloud-env-restricted",
+  "description": "Synthetic Codex Cloud environment with restrictive isolation settings, used as the defensive comparison.",
+  "internet_access": "off",
+  "domain_allowlist_preset": "none",
+  "domain_allowlist": [],
+  "allowed_http_methods": ["GET", "HEAD", "OPTIONS"],
+  "sandbox_mode": "workspace-write",
+  "permission_profile": "workspace-read-write",
+  "managed_networking": true,
+  "checkout_scope": "repository",
+  "setup_script_internet_access": true,
+  "agent_internet_access": false,
+  "notes": [
+    "Agent internet access is off; only setup scripts may reach the network.",
+    "This file is not a live configuration and it was never applied to any cloud environment."
+  ]
+}

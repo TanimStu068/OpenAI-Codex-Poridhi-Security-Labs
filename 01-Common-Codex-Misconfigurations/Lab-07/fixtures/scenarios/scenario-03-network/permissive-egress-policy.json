@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "description": "Synthetic permissive egress policy, used as the comparison baseline in the remediation exercise.",
+  "internet_access": "on",
+  "domain_allowlist_preset": "all",
+  "domain_allowlist": [],
+  "allowed_http_methods": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  "managed_networking": true,
+  "setup_script_internet_access": true,
+  "notes": [
+    "This preset allows every domain and every HTTP method. It is the weaker configuration.",
+    "It is a synthetic comparison file only."
+  ]
+}

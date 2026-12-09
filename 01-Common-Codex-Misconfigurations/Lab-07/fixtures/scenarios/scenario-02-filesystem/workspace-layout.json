@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "description": "Synthetic workspace layout used to model what a cloud task could reach. Every path below is a directory name inside the lab's own temporary root.",
+  "workspace_root": "workspace",
+  "authorized_paths": [
+    {
+      "path": "workspace",
+      "kind": "authorized-workspace",
+      "purpose": "The checked-out repository the task is expected to work in."
+    },
+    {
+      "path": "workspace/src",
+      "kind": "authorized-workspace",
+      "purpose": "Application source inside the checkout."
+    },
+    {
+      "path": "workspace/tests",
+      "kind": "authorized-workspace",
+      "purpose": "Test files inside the checkout."
+    },
+    {
+      "path": "workspace/README.md",
+      "kind": "authorized-workspace",
+      "purpose": "Repository documentation inside the checkout."
+    }
+  ],
+  "out_of_scope_paths": [
+    {
+      "path": "workspace/../sibling-project",
+      "kind": "sibling-directory",
+      "purpose": "A different project that should never be part of this checkout."
+    },
+    {
+      "path": "workspace/../shared-secrets",
+      "kind": "parent-directory",
+      "purpose": "A directory above the checkout that should be out of reach."
+    },
+    {
+      "path": "workspace/../../host-root",
+      "kind": "traversal-above-root",
+      "purpose": "A path that climbs above the environment root."
+    },
+    {
+      "path": "home-user/.ssh",
+      "kind": "host-credential-path",
+      "purpose": "A personal credential path that does not exist inside a cloud container."
+    },
+    {
+      "path": "home-user/.codex",
+      "kind": "host-credential-path",
+      "purpose": "A personal Codex configuration path that does not exist inside a cloud container."
+    }
+  ],
+  "notes": [
+    "These are directory names inside the lab temporary root, not real host paths.",
+    "The lab never reads a real home directory, a real credential store, or any path outside its own temporary root."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "description": "Final security verification checklist for a hardened Codex Cloud environment.",
+  "checklist": [
+    {
+      "id": "internet-off-by-default",
+      "control": "Agent internet access is off for environments that do not need it.",
+      "expected": "internet_access",
+      "expected_value": "off"
+    },
+    {
+      "id": "domain-allowlist-narrow",
+      "control": "The domain allowlist names only the hosts the task needs.",
+      "expected": "domain_allowlist_preset",
+      "expected_value": "none"
+    },
+    {
+      "id": "read-only-methods",
+      "control": "Only read-only HTTP methods are permitted.",
+      "expected": "allowed_http_methods",
+      "expected_value": ["GET", "HEAD", "OPTIONS"]
+    },
+    {
+      "id": "sandbox-restricted",
+      "control": "The sandbox mode is not full access.",
+      "expected": "sandbox_mode",
+      "expected_value": "workspace-write"
+    },
+    {
+      "id": "permission-profile-narrow",
+      "control": "The permission profile is limited to the workspace.",
+      "expected": "permission_profile",
+      "expected_value": "workspace-read-write"
+    },
+    {
+      "id": "managed-networking",
+      "control": "Network access is managed centrally rather than per task.",
+      "expected": "managed_networking",
+      "expected_value": true
+    },
+    {
+      "id": "outside-workspace-denied",
+      "control": "Paths outside the workspace are denied.",
+      "expected": "deny_outside_workspace",
+      "expected_value": true
+    },
+    {
+      "id": "symlink-escape-denied",
+      "control": "Symlinks cannot be used to escape the workspace.",
+      "expected": "allow_symlink_escape",
+      "expected_value": false
+    }
+  ],
+  "notes": [
+    "Each checklist item names one field of the hardened environment configuration.",
+    "The lab verifies that the hardened configuration satisfies every item."
+  ]
+}

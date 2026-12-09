@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">Network isolation between a Codex Cloud environment and external destinations</title>
+  <desc id="description">A Codex Cloud environment proposes a request. A network access decision compares the destination and method against the egress policy, then permits the request to an approved network destination or blocks a request to a restricted destination.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #5E7488; }
+      .heading { font-size: 17px; font-weight: 700; }
+      .label { font-size: 14px; font-weight: 700; }
+      .detail { font-size: 13px; fill: #5E7488; }
+      .zone { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.8; rx: 16; }
+      .inside { fill: #F2F8F7; stroke: #28736F; stroke-width: 2; rx: 12; }
+      .allowed { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.8; rx: 12; }
+      .blocked { fill: #FDF1F1; stroke: #C97070; stroke-width: 1.8; rx: 12; }
+      .decision { fill: #FFFBF2; stroke: #C9A961; stroke-width: 2; rx: 12; }
+      .center { text-anchor: middle; }
+      .flow { fill: none; stroke: #7C93A3; stroke-width: 2; marker-end: url(#arrow); }
+      .allow { fill: none; stroke: #28736F; stroke-width: 2.4; marker-end: url(#arrow); }
+      .deny { fill: none; stroke: #C97070; stroke-width: 2.4; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+      .note { font-size: 14px; fill: #4C6070; }
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+  <text class="title" x="40" y="46">Network isolation: one decision, two outcomes</text>
+  <text class="subtitle" x="40" y="72">Every outbound request is judged against the same modeled egress policy.</text>
+
+  <!-- Environment -->
+  <rect class="zone" x="40" y="112" width="300" height="300"/>
+  <text class="heading" x="64" y="144">Codex Cloud environment</text>
+  <text class="detail" x="64" y="166">Modeled execution environment.</text>
+  <text class="detail" x="64" y="186">No real environment is contacted.</text>
+
+  <rect class="inside" x="64" y="206" width="252" height="106"/>
+  <text class="label" x="84" y="234">Workspace task</text>
+  <text class="detail" x="84" y="258">Reads and edits files inside</text>
+  <text class="detail" x="84" y="278">the authorized checkout.</text>
+  <text class="detail" x="84" y="298">Any outbound call leaves here.</text>
+
+  <rect x="64" y="328" width="252" height="62" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="10"/>
+  <text class="detail" x="84" y="354">The environment holds a network</text>
+  <text class="detail" x="84" y="374">access policy, not a firewall.</text>
+
+  <!-- Decision -->
+  <rect class="decision" x="420" y="196" width="330" height="132"/>
+  <text class="label" x="444" y="228">Network access decision</text>
+  <text class="detail" x="444" y="254">Reads the egress policy file and</text>
+  <text class="detail" x="444" y="276">compares the destination host and</text>
+  <text class="detail" x="444" y="298">the request method against it.</text>
+
+  <text class="detail" x="444" y="322">Evaluated locally, with no network access.</text>
+
+  <!-- Approved destination -->
+  <rect class="zone" x="830" y="112" width="330" height="150"/>
+  <text class="heading" x="854" y="144">Approved network destination</text>
+  <rect class="allowed" x="854" y="158" width="282" height="86"/>
+  <text class="label" x="874" y="186">Package index host</text>
+  <text class="detail" x="874" y="210">On the domain allowlist and the</text>
+  <text class="detail" x="874" y="230">method is GET, so it is permitted.</text>
+
+  <!-- Restricted destination -->
+  <rect class="zone" x="830" y="292" width="330" height="200"/>
+  <text class="heading" x="854" y="324">Restricted destination</text>
+  <rect class="blocked" x="854" y="338" width="282" height="62"/>
+  <text class="label" x="874" y="366">Host not on the allowlist</text>
+  <text class="detail" x="874" y="388">Blocked before any request is made.</text>
+
+  <rect class="blocked" x="854" y="410" width="282" height="62"/>
+  <text class="label" x="874" y="438">Allowed host, forbidden method</text>
+  <text class="detail" x="874" y="460">POST to a permitted host is still blocked.</text>
+
+  <!-- Flows -->
+  <path class="flow" d="M340 244 H416"/>
+  <text class="detail" x="344" y="232">request</text>
+
+  <path class="allow" d="M750 236 H826 V201 H850"/>
+  <text class="detail" x="760" y="188">permitted</text>
+
+  <path class="deny" d="M750 296 H790 V369 H850"/>
+  <text class="detail" x="796" y="356">blocked</text>
+
+  <path class="deny" d="M750 320 H790 V441 H850"/>
+  <text class="detail" x="796" y="428">blocked</text>
+
+  <!-- Legend -->
+  <rect x="40" y="440" width="710" height="142" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="12"/>
+  <text class="heading" x="64" y="470">What this diagram claims, and what it does not</text>
+  <text class="detail" x="64" y="498">• The verdict comes from the modeled policy file, not from a real network response.</text>
+  <text class="detail" x="64" y="522">• No socket is opened, no DNS lookup is made, and no request is sent to any host.</text>
+  <text class="detail" x="64" y="546">• A permitted verdict here does not prove that a real Codex Cloud environment would permit it.</text>
+  <text class="detail" x="64" y="570">• The lab reviews configuration only; it never measures the enforcement of any live policy.</text>
+
+  <text class="note" x="40" y="606">Scenario 3 in the lab replays this decision over six synthetic destinations and reports which are permitted and which are blocked.</text>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "format_version": 1,
+  "description": "Synthetic network egress policy. The lab evaluates destinations against this file. It never opens a socket and never sends a request.",
+  "internet_access": "on",
+  "domain_allowlist_preset": "none",
+  "domain_allowlist": [
+    "pypi.org",
+    "files.pythonhosted.org"
+  ],
+  "allowed_http_methods": ["GET", "HEAD"],
+  "managed_networking": true,
+  "setup_script_internet_access": true,
+  "notes": [
+    "The allowlist holds two package hosts needed to install dependencies during setup.",
+    "The method list permits read-only requests only.",
+    "Domains ending in .invalid are reserved by RFC 2606 and can never resolve. They are used here as safe placeholder names."
+  ]
+}

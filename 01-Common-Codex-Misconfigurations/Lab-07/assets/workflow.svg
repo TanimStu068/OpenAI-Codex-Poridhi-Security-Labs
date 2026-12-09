@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">Codex Cloud Isolation and Security Testing</title>
+  <desc id="description">Seven steps: setup, inspect, review settings, analyze boundaries, verify controls, apply remediation, and collect evidence. Every step works on synthetic fixtures offline.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .label { font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 13px; fill: #5E7488; text-anchor: middle; }
+      .box { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.6; rx: 12; }
+      .focus { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.8; rx: 12; }
+      .flow { fill: none; stroke: #7C93A3; stroke-width: 2; marker-end: url(#arrow); }
+      .note { font-size: 14px; fill: #4C6070; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="360" fill="#FFFFFF"/>
+  <text class="title" x="40" y="48">Codex Cloud Isolation and Security Testing</text>
+  <path class="flow" d="M164 166 H180"/>
+  <path class="flow" d="M328 166 H344"/>
+  <path class="flow" d="M492 166 H508"/>
+  <path class="flow" d="M656 166 H344"/>
+  <path class="flow" d="M820 166 H836"/>
+  <path class="flow" d="M984 166 H1000"/>
+
+  <rect class="box" x="24" y="102" width="140" height="128"/>
+  <text class="label" x="94" y="148">Setup</text>
+  <text class="detail" x="94" y="178"><tspan x="94">Create a temporary</tspan><tspan x="94" dy="17">synthetic lab</tspan></text>
+
+  <rect class="box" x="188" y="102" width="140" height="128"/>
+  <text class="label" x="258" y="148">Inspect</text>
+  <text class="detail" x="258" y="178"><tspan x="258">List the synthetic</tspan><tspan x="258" dy="17">fixtures in scope</tspan></text>
+
+  <rect class="focus" x="352" y="102" width="140" height="128"/>
+  <text class="label" x="422" y="148">Review</text>
+  <text class="detail" x="422" y="178"><tspan x="422">Read the modeled</tspan><tspan x="422" dy="17">environment settings</tspan></text>
+
+  <rect class="box" x="516" y="102" width="140" height="128"/>
+  <text class="label" x="586" y="148">Analyze</text>
+  <text class="detail" x="586" y="178"><tspan x="586">Filesystem and</tspan><tspan x="586" dy="17">egress boundaries</tspan></text>
+
+  <rect class="box" x="680" y="102" width="140" height="128"/>
+  <text class="label" x="750" y="148">Verify</text>
+  <text class="detail" x="750" y="178"><tspan x="750">Check the modeled</tspan><tspan x="750" dy="17">isolation controls</tspan></text>
+
+  <rect class="box" x="844" y="102" width="140" height="128"/>
+  <text class="label" x="914" y="148">Remediate</text>
+  <text class="detail" x="914" y="178"><tspan x="914">Compare the hardened</tspan><tspan x="914" dy="17">configuration</tspan></text>
+
+  <rect class="box" x="1008" y="102" width="140" height="128"/>
+  <text class="label" x="1078" y="148">Evidence</text>
+  <text class="detail" x="1078" y="178"><tspan x="1078">Write the local</tspan><tspan x="1078" dy="17">report and verify</tspan></text>
+
+  <rect x="24" y="266" width="1124" height="66" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="10"/>
+  <text class="note" x="586" y="292">No cloud environment was created. No task was submitted. No socket was opened.</text>
+  <text class="note" x="586" y="314">Every result is a review trigger against synthetic fixtures, not a measured boundary.</text>
+</svg>

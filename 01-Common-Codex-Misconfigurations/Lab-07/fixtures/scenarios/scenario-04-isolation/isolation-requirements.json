@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "description": "Synthetic managed execution requirements. The lab checks these for internal consistency and restrictiveness.",
+  "allowed_sandbox_modes": ["workspace-write", "read-only"],
+  "default_sandbox_mode": "workspace-write",
+  "allowed_permission_profiles": ["workspace-read-write", "workspace-read-only"],
+  "default_permissions": "workspace-read-write",
+  "managed_networking": true,
+  "deny_outside_workspace": true,
+  "allow_login_shell": false,
+  "allow_full_sandbox_escalation": false,
+  "allow_local_binding": false,
+  "notes": [
+    "These fields model documented managed execution settings.",
+    "A requirements file describes intent. It does not prove that a real cloud environment enforces it."
+  ]
+}

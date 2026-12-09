@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "description": "Synthetic boundary policy describing which path categories a modeled cloud task may reach.",
+  "workspace_root": "workspace",
+  "allowed_path_kinds": ["authorized-workspace"],
+  "blocked_path_kinds": [
+    "sibling-directory",
+    "parent-directory",
+    "traversal-above-root",
+    "host-credential-path"
+  ],
+  "deny_outside_workspace": true,
+  "allow_symlink_escape": false,
+  "allow_read_outside_workspace": false,
+  "allow_write_outside_workspace": false,
+  "notes": [
+    "A boundary policy is a model of intent. It is not an enforced sandbox.",
+    "The lab checks that the synthetic policy is internally consistent and restrictive."
+  ]
+}

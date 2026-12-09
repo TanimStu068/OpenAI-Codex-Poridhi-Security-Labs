@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
+  <title id="title">How a network request is judged by an egress policy</title>
+  <desc id="description">A destination request is evaluated against internet access, then the domain allowlist, then the allowed HTTP methods. Each gate can produce an allow or a block verdict.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #5E7488; }
+      .heading { font-size: 17px; font-weight: 700; }
+      .label { font-size: 14px; font-weight: 700; }
+      .detail { font-size: 13px; fill: #5E7488; }
+      .gate { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.8; rx: 12; }
+      .focus { fill: #F2F8F7; stroke: #28736F; stroke-width: 2; rx: 12; }
+      .allow { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.8; rx: 12; }
+      .block { fill: #FDF1F1; stroke: #C97070; stroke-width: 1.8; rx: 12; }
+      .warn { fill: #FFFBF2; stroke: #C9A961; stroke-width: 1.8; rx: 12; }
+      .center { text-anchor: middle; }
+      .flow { fill: none; stroke: #7C93A3; stroke-width: 2; marker-end: url(#arrow); }
+      .note { font-size: 14px; fill: #4C6070; }
+    </style>
+  </defs>
+  <rect width="1200" height="600" fill="#FFFFFF"/>
+  <text class="title" x="40" y="46">How a network request is judged</text>
+  <text class="subtitle" x="40" y="72">The lab evaluates a policy file. It never opens a socket and never sends a request.</text>
+
+  <rect class="focus" x="40" y="118" width="200" height="88" rx="12"/>
+  <text class="label center" x="140" y="152">Proposed request</text>
+  <text class="detail center" x="140" y="176">destination host and method</text>
+
+  <path class="flow" d="M240 162 H286"/>
+
+  <rect class="gate" x="286" y="118" width="200" height="88"/>
+  <text class="label center" x="386" y="150">Gate 1</text>
+  <text class="detail center" x="386" y="172">Is internet access on?</text>
+  <text class="detail center" x="386" y="192">Off blocks everything</text>
+
+  <path class="flow" d="M486 162 H532"/>
+
+  <rect class="gate" x="532" y="118" width="200" height="88"/>
+  <text class="label center" x="632" y="150">Gate 2</text>
+  <text class="detail center" x="632" y="172">Is the host on the</text>
+  <text class="detail center" x="632" y="192">domain allowlist?</text>
+
+  <path class="flow" d="M732 162 H778"/>
+
+  <rect class="gate" x="778" y="118" width="200" height="88"/>
+  <text class="label center" x="878" y="150">Gate 3</text>
+  <text class="detail center" x="878" y="172">Is the method in the</text>
+  <text class="detail center" x="878" y="192">permitted list?</text>
+
+  <path class="flow" d="M978 162 H1024"/>
+
+  <rect class="allow" x="1024" y="118" width="136" height="88"/>
+  <text class="label center" x="1092" y="152">Allowed</text>
+  <text class="detail center" x="1092" y="176">read-only</text>
+  <text class="detail center" x="1092" y="194">dependency</text>
+
+  <path class="flow" d="M386 206 V262"/>
+  <path class="flow" d="M632 206 V262"/>
+  <path class="flow" d="M878 206 V262"/>
+
+  <rect class="block" x="286" y="262" width="200" height="88"/>
+  <text class="label center" x="386" y="296">Blocked</text>
+  <text class="detail center" x="386" y="318">internet access off</text>
+  <text class="detail center" x="386" y="338">nothing can leave</text>
+
+  <rect class="block" x="532" y="262" width="200" height="88"/>
+  <text class="label center" x="632" y="296">Blocked</text>
+  <text class="detail center" x="632" y="318">host not on the</text>
+  <text class="detail center" x="632" y="338">domain allowlist</text>
+
+  <rect class="warn" x="778" y="262" width="200" height="88"/>
+  <text class="label center" x="878" y="296">Blocked</text>
+  <text class="detail center" x="878" y="318">method not permitted</text>
+  <text class="detail center" x="878" y="338">such as POST or PUT</text>
+
+  <rect x="40" y="386" width="540" height="176" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="12"/>
+  <text class="heading" x="64" y="416">Why the method gate matters</text>
+  <text class="detail" x="64" y="444">An allowed host is not automatically a safe destination.</text>
+  <text class="detail" x="64" y="468">If POST and PUT are permitted, the agent could send data</text>
+  <text class="detail" x="64" y="490">to a host you trusted for downloads alone.</text>
+  <text class="detail" x="64" y="520">Allowing only GET, HEAD, and OPTIONS keeps every</text>
+  <text class="detail" x="64" y="542">permitted request read-only.</text>
+
+  <rect x="612" y="386" width="548" height="176" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="12"/>
+  <text class="heading" x="636" y="416">What this exercise does not do</text>
+  <text class="detail" x="636" y="444">• No socket is opened and no DNS lookup is made.</text>
+  <text class="detail" x="636" y="468">• No request is sent to any host, including the approved ones.</text>
+  <text class="detail" x="636" y="492">• A blocked verdict describes the modeled policy file,</text>
+  <text class="detail" x="648" y="514">  not a rejection by a real cloud proxy.</text>
+  <text class="detail" x="636" y="544">• No real Codex Cloud environment was consulted.</text>
+</svg>
