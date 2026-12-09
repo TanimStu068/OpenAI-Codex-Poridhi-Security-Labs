@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "description": "Synthetic weak isolation requirements, used as the comparison baseline in the remediation exercise.",
+  "allowed_sandbox_modes": ["read-only", "workspace-write", "danger-full-access"],
+  "default_sandbox_mode": "danger-full-access",
+  "allowed_permission_profiles": ["workspace-read-write", "workspace-read-write-full"],
+  "default_permissions": "workspace-read-write-full",
+  "managed_networking": false,
+  "deny_outside_workspace": false,
+  "allow_login_shell": true,
+  "allow_full_sandbox_escalation": true,
+  "allow_local_binding": true,
+  "notes": [
+    "This configuration removes most of the modeled isolation controls.",
+    "It is a synthetic comparison file only."
+  ]
+}

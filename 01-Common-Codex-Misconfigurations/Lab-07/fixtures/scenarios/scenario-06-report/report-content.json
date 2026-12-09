@@ -1,0 +1,65 @@
+{
+  "format_version": 1,
+  "description": "Recommendations that the evidence report carries into the reviewer handoff.",
+  "recommendations": [
+    {
+      "id": "rec-internet-off",
+      "area": "network",
+      "text": "Keep agent internet access off by default and enable it per environment only when the task needs it."
+    },
+    {
+      "id": "rec-allowlist-narrow",
+      "area": "network",
+      "text": "Allowlist only the specific domains the task requires instead of using an unrestricted preset."
+    },
+    {
+      "id": "rec-read-only-methods",
+      "area": "network",
+      "text": "Restrict permitted HTTP methods to read-only verbs so an allowed host cannot receive uploaded data."
+    },
+    {
+      "id": "rec-setup-scope",
+      "area": "network",
+      "text": "Scope any dependency-download exception to the setup phase and keep the agent phase offline."
+    },
+    {
+      "id": "rec-sandbox-restricted",
+      "area": "execution",
+      "text": "Use a restricted sandbox mode and avoid full access for cloud tasks."
+    },
+    {
+      "id": "rec-permission-profile",
+      "area": "execution",
+      "text": "Use the narrowest permission profile that still lets the task finish."
+    },
+    {
+      "id": "rec-managed-networking",
+      "area": "execution",
+      "text": "Manage network access centrally so per-task settings cannot widen the allowlist."
+    },
+    {
+      "id": "rec-workspace-boundary",
+      "area": "filesystem",
+      "text": "Keep the checkout limited to the repository and deny paths outside the workspace."
+    },
+    {
+      "id": "rec-no-symlink-escape",
+      "area": "filesystem",
+      "text": "Deny symlink-based escapes so a link inside the workspace cannot reach a parent directory."
+    },
+    {
+      "id": "rec-review-cadence",
+      "area": "process",
+      "text": "Re-review environment settings whenever a task starts needing a wider exception than it did before."
+    }
+  ],
+  "limitations": [
+    "All results are static review triggers against fixed synthetic fixtures.",
+    "No Codex Cloud environment was created and no cloud task was submitted.",
+    "No cloud sandbox, filesystem boundary, or egress proxy was exercised or measured.",
+    "The lab opened no socket, made no DNS lookup, and sent no network request.",
+    "A blocked verdict describes the modeled policy file, not a rejection by a real proxy.",
+    "The lab did not read any real file, credential, or personal directory.",
+    "This report does not prove the security of any real Codex Cloud environment."
+  ]
+}

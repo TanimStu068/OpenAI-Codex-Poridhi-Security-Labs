@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "description": "Narrowest workable egress exception for a task that must install one dependency during setup.",
+  "task_requirement": "Install the pinned dependency 'labdemo' from the package index during setup.",
+  "allowed_hosts": ["pypi.org", "files.pythonhosted.org"],
+  "allowed_methods": ["GET", "HEAD"],
+  "scope": "setup-script-only",
+  "applies_to_agent_phase": false,
+  "notes": [
+    "The exception is scoped to the setup phase, so the agent phase still has no network access.",
+    "Read-only methods keep the exception from being able to upload data.",
+    "The lab models this exception. It does not open a connection to any host."
+  ]
+}

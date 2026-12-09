@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="title description">
+  <title id="title">Codex Cloud execution environment and its two boundaries</title>
+  <desc id="description">A developer submits a task that runs in a hosted Codex Cloud execution environment. A filesystem boundary confines the task to the authorized workspace, and a network access boundary decides which external services the task may reach.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #5E7488; }
+      .heading { font-size: 17px; font-weight: 700; }
+      .label { font-size: 14px; font-weight: 700; }
+      .detail { font-size: 13px; fill: #5E7488; }
+      .zone { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.8; rx: 16; }
+      .inside { fill: #F2F8F7; stroke: #28736F; stroke-width: 2; rx: 12; }
+      .boundary { fill: none; stroke: #28736F; stroke-width: 2.4; stroke-dasharray: 9 6; rx: 14; }
+      .blocked { fill: #FDF1F1; stroke: #C97070; stroke-width: 1.6; rx: 10; }
+      .allowed { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.6; rx: 10; }
+      .note { font-size: 14px; fill: #4C6070; }
+      .center { text-anchor: middle; }
+      .flow { fill: none; stroke: #7C93A3; stroke-width: 2; marker-end: url(#arrow); }
+      .allow { fill: none; stroke: #28736F; stroke-width: 2; marker-end: url(#arrow); }
+      .deny { fill: none; stroke: #C97070; stroke-width: 2; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="740" fill="#FFFFFF"/>
+  <text class="title" x="40" y="46">The Codex Cloud environment and its two boundaries</text>
+  <text class="subtitle" x="40" y="72">A task runs in a hosted environment. What it can read and what it can reach are decided separately.</text>
+
+  <!-- Developer -->
+  <rect class="zone" x="40" y="110" width="210" height="150"/>
+  <text class="heading" x="64" y="142">Developer / User</text>
+  <text class="detail" x="64" y="170">Submits a task and a</text>
+  <text class="detail" x="64" y="190">checkout scope, for</text>
+  <text class="detail" x="64" y="210">example "repository".</text>
+  <text class="detail" x="64" y="238">Personal files stay</text>
+  <text class="detail" x="64" y="256">on their own machine.</text>
+
+  <!-- Execution environment -->
+  <rect class="zone" x="286" y="110" width="580" height="430"/>
+  <text class="heading" x="310" y="142">Codex Cloud execution environment</text>
+  <text class="detail" x="310" y="164">A hosted container that runs the task. Modeled here; this lab never creates one.</text>
+
+  <!-- Filesystem boundary -->
+  <rect class="boundary" x="308" y="186" width="536" height="176"/>
+  <text class="label" x="328" y="212">Filesystem boundary</text>
+  <text class="detail" x="328" y="232">Confinement rule: read and write only inside the authorized workspace.</text>
+
+  <rect class="inside" x="328" y="244" width="496" height="100"/>
+  <text class="label" x="348" y="270">Workspace — repository checkout</text>
+
+  <rect x="348" y="284" width="228" height="48" fill="#FFFFFF" stroke="#9FC3BE" stroke-width="1.4" rx="8"/>
+  <text class="label center" x="462" y="304">workspace/</text>
+  <text class="detail center" x="462" y="322">repository root</text>
+
+  <rect x="596" y="284" width="208" height="48" fill="#FFFFFF" stroke="#9FC3BE" stroke-width="1.4" rx="8"/>
+  <text class="label center" x="700" y="304">workspace/src/</text>
+  <text class="detail center" x="700" y="322">application source</text>
+
+  <!-- Network access boundary -->
+  <rect class="boundary" x="308" y="378" width="536" height="142"/>
+  <text class="label" x="328" y="404">Network access boundary</text>
+  <text class="detail" x="328" y="424">Decision rule: allowlist of destinations and methods.</text>
+
+  <rect class="allowed" x="328" y="436" width="228" height="70"/>
+  <text class="label" x="348" y="460">Approved destination</text>
+  <text class="detail" x="348" y="482">A package index on the</text>
+  <text class="detail" x="348" y="500">domain allowlist, read only.</text>
+
+  <rect class="blocked" x="596" y="436" width="208" height="70"/>
+  <text class="label" x="616" y="460">Restricted destination</text>
+  <text class="detail" x="616" y="482">A host that is not on the</text>
+  <text class="detail" x="616" y="500">allowlist, so blocked.</text>
+
+  <!-- External services -->
+  <rect class="zone" x="902" y="110" width="258" height="430"/>
+  <text class="heading" x="926" y="142">External services</text>
+  <text class="detail" x="926" y="164">Reachable only through the</text>
+  <text class="detail" x="926" y="184">network access boundary.</text>
+
+  <rect class="allowed" x="926" y="206" width="210" height="86"/>
+  <text class="label" x="946" y="232">Package registry</text>
+  <text class="detail" x="946" y="256">Allowlisted host that</text>
+  <text class="detail" x="946" y="276">serves dependencies.</text>
+
+  <rect class="blocked" x="926" y="306" width="210" height="86"/>
+  <text class="label" x="946" y="332">Unknown upload host</text>
+  <text class="detail" x="946" y="356">Not on the allowlist, so</text>
+  <text class="detail" x="946" y="376">the request is blocked.</text>
+
+  <rect class="blocked" x="926" y="406" width="210" height="86"/>
+  <text class="label" x="946" y="432">Metadata service</text>
+  <text class="detail" x="946" y="456">A classic credential</text>
+  <text class="detail" x="946" y="476">theft target.</text>
+
+  <!-- Flows. Both arrows leave through the gap between the network
+       boundary and the external services panel, so neither crosses a box. -->
+  <path class="flow" d="M250 180 H282"/>
+  <text class="detail" x="254" y="168">task</text>
+
+  <path class="allow" d="M442 506 V560 H884 V249 H926"/>
+  <text class="detail" x="836" y="240">allowed</text>
+
+  <path class="deny" d="M700 506 V536 H866 V349 H926"/>
+  <text class="detail" x="868" y="342">blocked</text>
+
+  <text class="note" x="40" y="614">The lab checks that the modeled settings keep the two boundaries meaningful: the workspace stays</text>
+  <text class="note" x="40" y="638">closed to paths outside the checkout, and egress stays limited to allowlisted destinations.</text>
+  <text class="note" x="40" y="670">It reviews configuration only. It never contacts a real Codex Cloud environment, and it performs no network access.</text>
+</svg>

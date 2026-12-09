@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "environment_id": "synthetic-cloud-env-permissive",
+  "description": "Synthetic Codex Cloud environment with permissive isolation settings. Used only as a review target inside the lab.",
+  "internet_access": "on",
+  "domain_allowlist_preset": "all",
+  "domain_allowlist": [],
+  "allowed_http_methods": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  "sandbox_mode": "danger-full-access",
+  "permission_profile": "workspace-read-write-full",
+  "managed_networking": false,
+  "checkout_scope": "repository",
+  "setup_script_internet_access": true,
+  "agent_internet_access": true,
+  "notes": [
+    "Every field here is a synthetic example modeled from the documented Codex Cloud environment settings.",
+    "This file is not a live configuration and it was never applied to any cloud environment."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "description": "Side-by-side summary of the documented differences between local Codex execution and Codex Cloud execution. Synthetic reference data for the lab walkthrough.",
+  "local_execution": {
+    "runs_on": "your own machine or connected computer",
+    "filesystem_scope": "your working directory, with reads commonly broader than writes",
+    "network_scope": "controlled by sandbox settings and approval policy",
+    "credentials_risk": "real local credential stores may be reachable",
+    "control_owner": "the developer, through local Codex configuration"
+  },
+  "cloud_execution": {
+    "runs_on": "a hosted container managed by the platform",
+    "filesystem_scope": "a checkout of the repository, inside the container",
+    "network_scope": "per-environment internet access with an optional domain allowlist",
+    "credentials_risk": "no personal home directory is part of the container",
+    "control_owner": "the organization, through environment settings and policy"
+  },
+  "notes": [
+    "Both surfaces run an agent that can read files and run commands.",
+    "Neither surface is a substitute for the other, and neither is automatically safe.",
+    "This comparison is documentation summary only. No local or cloud session was started by the lab."
+  ]
+}

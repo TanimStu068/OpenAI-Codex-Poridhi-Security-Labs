@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "lab": "Lab-07",
+  "title": "Codex Cloud Isolation and Security Testing",
+  "disclaimer": "Static model of a Codex Cloud environment built from synthetic fixtures. No Codex Cloud environment was created, no task was submitted, and no cloud sandbox or egress boundary was measured.",
+  "scenarios": [
+    {
+      "id": "scenario-01",
+      "title": "Cloud Environment Settings Review",
+      "expected_outcome": "environment_settings_reviewed"
+    },
+    {
+      "id": "scenario-02",
+      "title": "Filesystem Isolation Analysis",
+      "expected_outcome": "filesystem_boundary_findings_detected"
+    },
+    {
+      "id": "scenario-03",
+      "title": "Network Egress Policy Review",
+      "expected_outcome": "egress_policy_findings_detected"
+    },
+    {
+      "id": "scenario-04",
+      "title": "Isolation Control Verification",
+      "expected_outcome": "isolation_controls_verified"
+    },
+    {
+      "id": "scenario-05",
+      "title": "Security Remediation and Hardening",
+      "expected_outcome": "remediation_plan_verified"
+    },
+    {
+      "id": "scenario-06",
+      "title": "Security Evidence Report",
+      "expected_outcome": "evidence_report_generated"
+    }
+  ]
+}

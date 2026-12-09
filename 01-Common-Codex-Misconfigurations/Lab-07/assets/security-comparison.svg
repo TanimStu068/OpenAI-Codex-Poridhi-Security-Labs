@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">Permissive compared with hardened cloud environment settings</title>
+  <desc id="description">Permissive and hardened cloud environment settings compared across internet access, domain allowlist, HTTP methods, sandbox mode, permission profile, managed networking, and workspace boundary.</desc>
+  <defs>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #5E7488; }
+      .heading { font-size: 18px; font-weight: 700; }
+      .colhead { font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .label { font-size: 14px; font-weight: 700; }
+      .value { font-size: 13px; text-anchor: middle; }
+      .detail { font-size: 13px; fill: #5E7488; }
+      .bad { fill: #FDF1F1; stroke: #C97070; stroke-width: 1.4; rx: 8; }
+      .good { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.4; rx: 8; }
+      .rowlabel { fill: #1B2C3A; font-size: 14px; font-weight: 700; }
+      .badtext { fill: #8C3A3A; font-size: 13px; text-anchor: middle; }
+      .goodtext { fill: #1F5B58; font-size: 13px; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+  <text class="title" x="40" y="46">Permissive compared with hardened</text>
+  <text class="subtitle" x="40" y="72">The same seven settings decide how much of the environment an agent can reach.</text>
+
+  <rect class="bad" x="470" y="98" width="330" height="52"/>
+  <text class="colhead" x="635" y="122" fill="#8C3A3A">Permissive environment</text>
+  <text class="detail" x="635" y="140" text-anchor="middle">Synthetic baseline reviewed in Exercise 01</text>
+
+  <rect class="good" x="820" y="98" width="330" height="52"/>
+  <text class="colhead" x="985" y="122" fill="#1F5B58">Hardened environment</text>
+  <text class="detail" x="985" y="140" text-anchor="middle">Target configuration from Exercise 05</text>
+
+  <text class="rowlabel" x="40" y="188">Internet access</text>
+  <rect class="bad" x="470" y="166" width="330" height="42"/>
+  <text class="badtext" x="635" y="192">on for the agent phase</text>
+  <rect class="good" x="820" y="166" width="330" height="42"/>
+  <text class="goodtext" x="985" y="192">off for the agent phase</text>
+
+  <text class="rowlabel" x="40" y="240">Domain allowlist</text>
+  <rect class="bad" x="470" y="218" width="330" height="42"/>
+  <text class="badtext" x="635" y="244">all — every destination permitted</text>
+  <rect class="good" x="820" y="218" width="330" height="42"/>
+  <text class="goodtext" x="985" y="244">named hosts only</text>
+
+  <text class="rowlabel" x="40" y="292">HTTP methods</text>
+  <rect class="bad" x="470" y="270" width="330" height="42"/>
+  <text class="badtext" x="635" y="296">GET, POST, PUT, PATCH, DELETE</text>
+  <rect class="good" x="820" y="270" width="330" height="42"/>
+  <text class="goodtext" x="985" y="296">GET, HEAD, OPTIONS</text>
+
+  <text class="rowlabel" x="40" y="344">Sandbox mode</text>
+  <rect class="bad" x="470" y="322" width="330" height="42"/>
+  <text class="badtext" x="635" y="348">danger-full-access</text>
+  <rect class="good" x="820" y="322" width="330" height="42"/>
+  <text class="goodtext" x="985" y="348">workspace-write</text>
+
+  <text class="rowlabel" x="40" y="396">Permission profile</text>
+  <rect class="bad" x="470" y="374" width="330" height="42"/>
+  <text class="badtext" x="635" y="400">workspace-read-write-full</text>
+  <rect class="good" x="820" y="374" width="330" height="42"/>
+  <text class="goodtext" x="985" y="400">workspace-read-write</text>
+
+  <text class="rowlabel" x="40" y="448">Managed networking</text>
+  <rect class="bad" x="470" y="426" width="330" height="42"/>
+  <text class="badtext" x="635" y="452">off — a task can widen it</text>
+  <rect class="good" x="820" y="426" width="330" height="42"/>
+  <text class="goodtext" x="985" y="452">on — centrally controlled</text>
+
+  <text class="rowlabel" x="40" y="500">Workspace boundary</text>
+  <rect class="bad" x="470" y="478" width="330" height="42"/>
+  <text class="badtext" x="635" y="504">outside paths not denied</text>
+  <rect class="good" x="820" y="478" width="330" height="42"/>
+  <text class="goodtext" x="985" y="504">outside paths denied</text>
+
+  <rect x="40" y="544" width="1110" height="52" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="10"/>
+  <text class="detail" x="595" y="566" text-anchor="middle">Both columns are synthetic files inside the lab temporary root.</text>
+  <text class="detail" x="595" y="586" text-anchor="middle">The comparison models configuration quality. It does not prove that any real environment enforces these settings.</text>
+</svg>
