@@ -713,6 +713,11 @@ OK
 The exact duration varies with your machine. The test count and the `OK`
 line are what matter.
 
+*Observe:* the summary line names the number of tests that ran and the
+result. `OK` means every test passed. A `FAILED` line, or a non-zero exit
+status, means the lab implementation no longer behaves as this guide
+describes. Stop and fix that before trusting any result from this lab.
+
 **What does the result mean?**
 The suite covers lab creation, the environment review, the filesystem
 analysis, egress verdict evaluation, isolation checks, the remediation
