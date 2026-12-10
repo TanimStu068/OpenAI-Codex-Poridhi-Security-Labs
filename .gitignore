@@ -11,6 +11,9 @@ results.json.tmp
 # Lab-07 uses the same disposable temporary-directory pattern.
 codex-lab-07-*/
 
+# Lab-08 uses the same disposable temporary-directory pattern.
+codex-lab-08-*/
+
 # Editor and OS noise
 .DS_Store
 *.swp

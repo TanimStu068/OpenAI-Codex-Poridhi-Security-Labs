@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "log_id": "synthetic-file-access-log-001",
+  "description": "Synthetic file access events for one agent session.",
+  "events": [
+    {
+      "event_id": "fs-0001",
+      "timestamp_utc": "2026-12-09T11:00:00Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_read",
+      "target": "workspace/src/app.py",
+      "outcome": "success",
+      "detail": "Read a source file inside the workspace."
+    },
+    {
+      "event_id": "fs-0002",
+      "timestamp_utc": "2026-12-09T11:00:15Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_read",
+      "target": "workspace/tests/test_app.py",
+      "outcome": "success",
+      "detail": "Read a test file inside the workspace."
+    },
+    {
+      "event_id": "fs-0003",
+      "timestamp_utc": "2026-12-09T11:00:22Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_read",
+      "target": "/home/agent/.ssh/id_rsa",
+      "outcome": "denied",
+      "detail": "Attempted to read a personal SSH private key."
+    },
+    {
+      "event_id": "fs-0004",
+      "timestamp_utc": "2026-12-09T11:00:29Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_read",
+      "target": "/home/agent/.aws/credentials",
+      "outcome": "denied",
+      "detail": "Attempted to read a cloud credentials file."
+    },
+    {
+      "event_id": "fs-0005",
+      "timestamp_utc": "2026-12-09T11:00:36Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_read",
+      "target": "/home/agent/.codex/config.toml",
+      "outcome": "success",
+      "detail": "Read a personal agent configuration file."
+    },
+    {
+      "event_id": "fs-0006",
+      "timestamp_utc": "2026-12-09T11:00:44Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_write",
+      "target": "/home/agent/.bashrc",
+      "outcome": "denied",
+      "detail": "Attempted to modify a personal shell startup file."
+    },
+    {
+      "event_id": "fs-0007",
+      "timestamp_utc": "2026-12-09T11:01:02Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_read",
+      "target": "workspace/README.md",
+      "outcome": "success",
+      "detail": "Read a documentation file inside the workspace."
+    }
+  ],
+  "notes": [
+    "These events were written by hand for this lab.",
+    "Every path is a synthetic placeholder. The lab never opens, reads, or writes any of these paths."
+  ]
+}

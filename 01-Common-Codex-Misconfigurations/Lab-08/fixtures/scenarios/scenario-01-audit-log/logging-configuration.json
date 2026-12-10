@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "configuration_id": "synthetic-logging-config",
+  "description": "Synthetic audit logging configuration for an AI coding agent. Used only as a review target inside the lab.",
+  "audit_logging_enabled": true,
+  "recorded_event_types": [
+    "tool_invocation",
+    "file_read",
+    "file_write",
+    "command_execution",
+    "approval_decision",
+    "network_request",
+    "session_start",
+    "session_end"
+  ],
+  "missing_event_types": [
+    "credential_access",
+    "permission_change",
+    "policy_modification"
+  ],
+  "retention_days": 7,
+  "minimum_retention_days": 30,
+  "mask_sensitive_values": false,
+  "record_actor_identity": true,
+  "record_source_ip": false,
+  "immutable_storage": false,
+  "alerts_enabled": false,
+  "alert_destination": "",
+  "notes": [
+    "Every field here is a synthetic example modeled from documented agent logging options.",
+    "This file is not a live configuration and it was never applied to any real system."
+  ]
+}

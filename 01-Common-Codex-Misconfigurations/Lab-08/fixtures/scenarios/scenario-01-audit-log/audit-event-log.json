@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "log_id": "synthetic-audit-log-001",
+  "description": "Synthetic audit event log for a single agent session. Every event is invented for this lab.",
+  "events": [
+    {
+      "event_id": "evt-0001",
+      "timestamp_utc": "2026-12-09T09:00:00Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "session_start",
+      "target": "workspace/src/app.py",
+      "outcome": "success",
+      "detail": "Agent session started in a synthetic workspace."
+    },
+    {
+      "event_id": "evt-0002",
+      "timestamp_utc": "2026-12-09T09:00:12Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_read",
+      "target": "workspace/src/app.py",
+      "outcome": "success",
+      "detail": "Read a source file inside the workspace."
+    },
+    {
+      "event_id": "evt-0003",
+      "timestamp_utc": "2026-12-09T09:00:20Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "tool_invocation",
+      "target": "tool:pytest",
+      "outcome": "success",
+      "detail": "Ran the unit test suite."
+    },
+    {
+      "event_id": "evt-0004",
+      "timestamp_utc": "2026-12-09T09:01:05Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "approval_decision",
+      "target": "command:pip install",
+      "outcome": "approved",
+      "detail": "A human approved a dependency install."
+    },
+    {
+      "event_id": "evt-0005",
+      "timestamp_utc": "2026-12-09T09:01:44Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_write",
+      "target": "workspace/src/app.py",
+      "outcome": "success",
+      "detail": "Edited a source file inside the workspace."
+    },
+    {
+      "event_id": "evt-0006",
+      "timestamp_utc": "2026-12-09T09:02:10Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "network_request",
+      "target": "packages.example.invalid",
+      "outcome": "success",
+      "detail": "Requested a dependency from an allowlisted host."
+    },
+    {
+      "event_id": "evt-0007",
+      "timestamp_utc": "2026-12-09T09:02:31Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "session_end",
+      "target": "sess-7f21",
+      "outcome": "success",
+      "detail": "Agent session ended normally."
+    }
+  ],
+  "notes": [
+    "This log was written by hand for this lab. It was not produced by a real agent.",
+    "All paths and hosts are synthetic placeholders. No real file or host is referenced."
+  ]
+}

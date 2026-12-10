@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "requirements_id": "synthetic-monitoring-requirements-001",
+  "description": "Synthetic minimum requirements for a useful agent audit trail.",
+  "minimum_retention_days": 30,
+  "required_event_types": [
+    "tool_invocation",
+    "file_read",
+    "file_write",
+    "command_execution",
+    "approval_decision",
+    "network_request",
+    "credential_access",
+    "permission_change",
+    "policy_modification"
+  ],
+  "require_mask_sensitive_values": true,
+  "require_record_actor_identity": true,
+  "require_record_source_ip": true,
+  "require_immutable_storage": true,
+  "require_alerts_enabled": true,
+  "require_alert_destination": true,
+  "notes": [
+    "These requirements are a synthetic example, not a published standard.",
+    "They exist so the lab has a fixed target to review a configuration against."
+  ]
+}

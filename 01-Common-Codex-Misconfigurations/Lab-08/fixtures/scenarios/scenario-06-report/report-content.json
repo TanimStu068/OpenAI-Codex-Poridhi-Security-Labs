@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "report_id": "synthetic-audit-report-001",
+  "title": "Agent Security Monitoring and Audit Review",
+  "disclaimer": "Synthetic agent events modeled from documented agent activity types. No live Codex session was recorded, no telemetry was collected, and no real audit log was read. A finding is a review trigger against a synthetic configuration, not proof of a weakness in a live environment.",
+  "limitations": [
+    "All results are static review triggers against fixed synthetic fixtures.",
+    "No live Codex session was recorded and no real audit log was read.",
+    "No real credential, key, host, file, or account was referenced or accessed.",
+    "A detected event describes what the synthetic log contains, not what a real system did.",
+    "A clean result is not proof that a real monitoring configuration is complete."
+  ],
+  "defensive_recommendations": [
+    "Record every high risk activity type, including credential access and policy changes, not only the convenient ones.",
+    "Keep audit records for long enough to investigate an incident that is noticed late.",
+    "Mask secret values in the log while still recording that the access happened.",
+    "Record who acted and where from, so an event can be attributed to a person or a service.",
+    "Store audit records so they cannot be edited after the fact.",
+    "Turn alerting on and point it at a destination a human actually watches.",
+    "Alert on the activity that matters, and test that the alert rule fires."
+  ],
+  "notes": [
+    "This file supplies the fixed wording for the generated evidence report.",
+    "The findings themselves are recomputed from the recorded scenario results."
+  ]
+}

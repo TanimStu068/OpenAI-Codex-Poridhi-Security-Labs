@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "log_id": "synthetic-session-log-001",
+  "description": "Synthetic session events for one agent session, including activity by an actor that should not be running.",
+  "events": [
+    {
+      "event_id": "auth-0001",
+      "timestamp_utc": "2026-12-09T12:00:00Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "session_start",
+      "target": "sess-7f21",
+      "outcome": "success",
+      "detail": "An authorized agent session started."
+    },
+    {
+      "event_id": "auth-0002",
+      "timestamp_utc": "2026-12-09T12:00:20Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "file_read",
+      "target": "workspace/src/app.py",
+      "outcome": "success",
+      "detail": "A normal read by the authorized actor."
+    },
+    {
+      "event_id": "auth-0003",
+      "timestamp_utc": "2026-12-09T12:05:00Z",
+      "actor": "agent-session-unknown-host",
+      "session_id": "sess-9c04",
+      "event_type": "session_start",
+      "target": "sess-9c04",
+      "outcome": "success",
+      "detail": "A session started from an actor that is not on the authorized list."
+    },
+    {
+      "event_id": "auth-0004",
+      "timestamp_utc": "2026-12-09T12:05:14Z",
+      "actor": "agent-session-unknown-host",
+      "session_id": "sess-9c04",
+      "event_type": "tool_invocation",
+      "target": "tool:shell",
+      "outcome": "success",
+      "detail": "The unknown actor invoked a shell tool."
+    },
+    {
+      "event_id": "auth-0005",
+      "timestamp_utc": "2026-12-09T12:05:30Z",
+      "actor": "agent-session-unknown-host",
+      "session_id": "sess-9c04",
+      "event_type": "policy_modification",
+      "target": "policy:sandbox_mode",
+      "outcome": "success",
+      "detail": "The unknown actor changed a sandbox setting."
+    },
+    {
+      "event_id": "auth-0006",
+      "timestamp_utc": "2026-12-09T12:05:48Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "approval_decision",
+      "target": "command:pytest -q",
+      "outcome": "approved",
+      "detail": "A normal approval by the authorized actor."
+    },
+    {
+      "event_id": "auth-0007",
+      "timestamp_utc": "2026-12-09T12:06:02Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "session_end",
+      "target": "sess-7f21",
+      "outcome": "success",
+      "detail": "The authorized session ended."
+    }
+  ],
+  "notes": [
+    "These events were written by hand for this lab.",
+    "No actor in this file is a real user or a real service."
+  ]
+}

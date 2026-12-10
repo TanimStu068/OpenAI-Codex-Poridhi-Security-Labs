@@ -13,3 +13,4 @@ Hands-on labs covering security risks and defensive practices for OpenAI Codex.
 | 05 | [Credential and Sensitive Data Exposure Testing](./Lab-05/README.md) | API keys, SSH keys, cloud credentials, environment files, secret detection and defensive practices | Available |
 | 06 | [MCP, Hooks and Skills Security Testing](./Lab-06/README.md) | Untrusted MCP servers, hooks, skills, configuration inspection and defensive security practices | Available |
 | 07 | [Codex Cloud Isolation and Security Testing](./Lab-07/README.md) | Cloud execution isolation, filesystem boundaries, internet access, verification, and defensive security practices | Available |
+| 08 | [Security Monitoring and Audit Testing](./Lab-08/README.md) | Audit log inspection, logging gaps, suspicious command detection, sensitive file access monitoring, unauthorized actor and session detection, severity grading, and audit evidence reports | Available |
