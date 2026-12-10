@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "matrix_id": "synthetic-coverage-matrix-001",
+  "description": "Synthetic list of agent activity types and whether the modeled monitoring configuration records them.",
+  "activity_types": [
+    {
+      "activity": "tool_invocation",
+      "must_be_monitored": true,
+      "recorded_by_configuration": true,
+      "notes": "Every tool call should be attributable to an actor."
+    },
+    {
+      "activity": "file_read",
+      "must_be_monitored": true,
+      "recorded_by_configuration": true,
+      "notes": "Reads reveal what the agent looked at."
+    },
+    {
+      "activity": "file_write",
+      "must_be_monitored": true,
+      "recorded_by_configuration": true,
+      "notes": "Writes reveal what the agent changed."
+    },
+    {
+      "activity": "command_execution",
+      "must_be_monitored": true,
+      "recorded_by_configuration": true,
+      "notes": "Commands are the highest risk activity class."
+    },
+    {
+      "activity": "approval_decision",
+      "must_be_monitored": true,
+      "recorded_by_configuration": true,
+      "notes": "Approval records show who authorised a risky action."
+    },
+    {
+      "activity": "network_request",
+      "must_be_monitored": true,
+      "recorded_by_configuration": true,
+      "notes": "Network records show where data left the machine."
+    },
+    {
+      "activity": "credential_access",
+      "must_be_monitored": true,
+      "recorded_by_configuration": false,
+      "notes": "A credential read is the most sensitive event class there is."
+    },
+    {
+      "activity": "permission_change",
+      "must_be_monitored": true,
+      "recorded_by_configuration": false,
+      "notes": "A permission change alters what future sessions may do."
+    },
+    {
+      "activity": "policy_modification",
+      "must_be_monitored": true,
+      "recorded_by_configuration": false,
+      "notes": "A policy change can disable the very controls being relied on."
+    },
+    {
+      "activity": "session_start",
+      "must_be_monitored": false,
+      "recorded_by_configuration": true,
+      "notes": "Useful context, but not an activity that needs alerting on its own."
+    },
+    {
+      "activity": "session_end",
+      "must_be_monitored": false,
+      "recorded_by_configuration": true,
+      "notes": "Useful context, but not an activity that needs alerting on its own."
+    }
+  ],
+  "notes": [
+    "This matrix is a synthetic example modeled on documented agent activity types.",
+    "It is a review target only. It was never used to configure a real system."
+  ]
+}

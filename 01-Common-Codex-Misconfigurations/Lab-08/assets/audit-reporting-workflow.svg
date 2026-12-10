@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
+  <title id="title">Lab-08 Final Audit Report Workflow</title>
+  <desc id="description">Findings from the five review scenarios are combined&#44; graded by severity&#44; and paired with evidence and remediation. The result is an audit report that is then recomputed and verified so a tampered report cannot pass.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #5E7488; }
+      .label { font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 12px; fill: #5E7488; text-anchor: middle; }
+      .box { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.6; rx: 12; }
+      .focus { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.8; rx: 12; }
+      .flow { fill: none; stroke: #7C93A3; stroke-width: 2; marker-end: url(#arrow); }
+      .note { font-size: 14px; fill: #4C6070; text-anchor: middle; }
+      .sev { font-size: 12px; font-weight: 700; text-anchor: middle; fill: #FFFFFF; }
+      .lab { font-size: 12px; font-weight: 700; fill: #5E7488; text-anchor: middle; }
+      .cell { font-size: 12px; fill: #3C5262; }
+      .cellh { font-size: 12px; font-weight: 700; fill: #1B2C3A; }
+    </style>
+  </defs>
+  <rect width="1200" height="600" fill="#FFFFFF"/>
+  <text class="title" x="40" y="48">Final Audit Report Workflow</text>
+  <text class="subtitle" x="40" y="72">From scattered findings to a report a defender can act on&#44; then prove is genuine</text>
+
+  <!-- Inputs -->
+  <text class="lab" x="140" y="104">THE FIVE REVIEW SCENARIOS</text>
+  <rect class="box" x="30" y="118" width="220" height="252"/>
+  <text class="cellh" x="48" y="142">01  Audit log inspection</text>
+  <text class="cell" x="48" y="162">10 findings</text>
+  <text class="cellh" x="48" y="188">02  Suspicious command detection</text>
+  <text class="cell" x="48" y="208">5 findings</text>
+  <text class="cellh" x="48" y="234">03  Sensitive file access</text>
+  <text class="cell" x="48" y="254">5 findings</text>
+  <text class="cellh" x="48" y="280">04  Unauthorized activity</text>
+  <text class="cell" x="48" y="300">3 findings</text>
+  <text class="cellh" x="48" y="326">05  Monitoring coverage</text>
+  <text class="cell" x="48" y="346">5 findings</text>
+
+  <path class="flow" d="M250 244 H286"/>
+
+  <!-- Combine -->
+  <rect class="focus" x="292" y="170" width="180" height="148"/>
+  <text class="label" x="382" y="204">Combine</text>
+  <text class="detail" x="382" y="232"><tspan x="382">Every finding from</tspan><tspan x="382" dy="14">all five scenarios</tspan><tspan x="382" dy="14">is collected into</tspan><tspan x="382" dy="14">one list.</tspan></text>
+
+  <path class="flow" d="M472 244 H508"/>
+
+  <!-- Grade -->
+  <rect class="focus" x="514" y="170" width="180" height="148"/>
+  <text class="label" x="604" y="204">Grade</text>
+  <text class="detail" x="604" y="232"><tspan x="604">The severity totals</tspan><tspan x="604" dy="14">are counted and the</tspan><tspan x="604" dy="14">highest severity</tspan><tspan x="604" dy="14">is named.</tspan></text>
+
+  <path class="flow" d="M694 244 H730"/>
+
+  <!-- Report -->
+  <rect class="focus" x="736" y="140" width="220" height="208"/>
+  <text class="label" x="846" y="172">Audit Report</text>
+  <text class="detail" x="846" y="198"><tspan x="846">Every finding carries</tspan><tspan x="846" dy="14">the evidence that</tspan><tspan x="846" dy="14">produced it and the</tspan><tspan x="846" dy="14">remediation that</tspan><tspan x="846" dy="14">fixes it.</tspan></text>
+  <text class="detail" x="846" y="290"><tspan x="846">Plus the limitations</tspan><tspan x="846" dy="14">and the disclaimer.</tspan></text>
+
+  <path class="flow" d="M956 244 H992"/>
+
+  <!-- Verify -->
+  <rect class="box" x="998" y="170" width="172" height="148"/>
+  <text class="label" x="1084" y="204">Verify</text>
+  <text class="detail" x="1084" y="232"><tspan x="1084">The report is</tspan><tspan x="1084" dy="14">recomputed from the</tspan><tspan x="1084" dy="14">fixtures and compared</tspan><tspan x="1084" dy="14">to the stored copy.</tspan></text>
+
+  <!-- Finding anatomy -->
+  <text class="lab" x="600" y="404">WHAT ONE FINDING CARRIES</text>
+  <rect class="box" x="30" y="418" width="1140" height="106"/>
+  <text class="cellh" x="52" y="444">finding_id</text>
+  <text class="cell" x="52" y="464">detect.rule_matched.cmd-rule-destructive</text>
+  <text class="cellh" x="330" y="444">severity</text>
+  <text class="cell" x="330" y="464">critical</text>
+  <text class="cellh" x="480" y="444">affected_component</text>
+  <text class="cell" x="480" y="464">Synthetic command event log</text>
+  <text class="cellh" x="740" y="444">evidence_summary</text>
+  <text class="cell" x="740" y="464">Which events matched&#44; by id</text>
+  <text class="cellh" x="52" y="494">recommended_remediation</text>
+  <text class="cell" x="52" y="512">What a defender should change</text>
+
+  <rect x="30" y="538" width="1140" height="44" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="10"/>
+  <text class="note" x="600" y="558">Recomputation is what makes the report trustworthy: an edited report no longer matches the fixtures and is reported as an inconsistency.</text>
+  <text class="note" x="600" y="576">A clean result still does not prove a real monitoring configuration is complete.</text>
+</svg>

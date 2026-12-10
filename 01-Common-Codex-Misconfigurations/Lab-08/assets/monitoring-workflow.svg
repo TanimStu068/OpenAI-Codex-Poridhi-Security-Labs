@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title description">
+  <title id="title">Lab-08 Security Monitoring Workflow</title>
+  <desc id="description">Seven steps: an AI coding agent produces activity&#44; audit events are generated and collected&#44; the log is inspected&#44; security detection runs&#44; alerts are generated&#44; and evidence is reported. Every step works on synthetic fixtures offline.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7C93A3"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .label { font-size: 15px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 12px; fill: #5E7488; text-anchor: middle; }
+      .box { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.6; rx: 12; }
+      .focus { fill: #F2F8F7; stroke: #28736F; stroke-width: 1.8; rx: 12; }
+      .flow { fill: none; stroke: #7C93A3; stroke-width: 2; marker-end: url(#arrow); }
+      .note { font-size: 14px; fill: #4C6070; text-anchor: middle; }
+      .band { font-size: 13px; font-weight: 700; fill: #28736F; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="400" fill="#FFFFFF"/>
+  <text class="title" x="40" y="48">Security Monitoring Workflow</text>
+  <text class="band" x="600" y="82">How agent activity becomes reviewable evidence</text>
+
+  <path class="flow" d="M164 176 H180"/>
+  <path class="flow" d="M328 176 H344"/>
+  <path class="flow" d="M492 176 H508"/>
+  <path class="flow" d="M656 176 H672"/>
+  <path class="flow" d="M820 176 H836"/>
+  <path class="flow" d="M984 176 H1000"/>
+
+  <rect class="box" x="24" y="112" width="140" height="128"/>
+  <text class="label" x="94" y="152">Agent Activity</text>
+  <text class="detail" x="94" y="178"><tspan x="94">An AI coding agent</tspan><tspan x="94" dy="15">reads, writes, and</tspan><tspan x="94" dy="15">runs commands</tspan></text>
+
+  <rect class="box" x="188" y="112" width="140" height="128"/>
+  <text class="label" x="258" y="152">Audit Events</text>
+  <text class="detail" x="258" y="178"><tspan x="258">Each action becomes</tspan><tspan x="258" dy="15">a structured event</tspan><tspan x="258" dy="15">with a timestamp</tspan></text>
+
+  <rect class="box" x="352" y="112" width="140" height="128"/>
+  <text class="label" x="422" y="152">Collection</text>
+  <text class="detail" x="422" y="178"><tspan x="422">Events are gathered</tspan><tspan x="422" dy="15">into one audit log</tspan><tspan x="422" dy="15">that is kept</tspan></text>
+
+  <rect class="focus" x="516" y="112" width="140" height="128"/>
+  <text class="label" x="586" y="152">Log Inspection</text>
+  <text class="detail" x="586" y="178"><tspan x="586">Check what is</tspan><tspan x="586" dy="15">recorded, what is</tspan><tspan x="586" dy="15">missing</tspan></text>
+
+  <rect class="focus" x="680" y="112" width="140" height="128"/>
+  <text class="label" x="750" y="152">Detection</text>
+  <text class="detail" x="750" y="178"><tspan x="750">Rules match the</tspan><tspan x="750" dy="15">recorded events and</tspan><tspan x="750" dy="15">classify them</tspan></text>
+
+  <rect class="focus" x="844" y="112" width="140" height="128"/>
+  <text class="label" x="914" y="152">Alerts</text>
+  <text class="detail" x="914" y="178"><tspan x="914">A match becomes</tspan><tspan x="914" dy="15">a finding with a</tspan><tspan x="914" dy="15">severity</tspan></text>
+
+  <rect class="box" x="1008" y="112" width="140" height="128"/>
+  <text class="label" x="1078" y="152">Evidence</text>
+  <text class="detail" x="1078" y="178"><tspan x="1078">Findings become</tspan><tspan x="1078" dy="15">a report you can</tspan><tspan x="1078" dy="15">act on</tspan></text>
+
+  <rect x="24" y="272" width="1124" height="66" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="10"/>
+  <text class="note" x="586" y="298">No live Codex session was recorded&#44; no real audit log was read&#44; and no command was executed.</text>
+  <text class="note" x="586" y="320">Every finding is a review trigger against synthetic events&#44; not a measured incident.</text>
+
+  <text class="note" x="586" y="368" fill="#7C93A3">The three highlighted steps are where a beginner finds the most value: inspection shows blind spots&#44; detection finds the event&#44; and alerts grade it.</text>
+</svg>

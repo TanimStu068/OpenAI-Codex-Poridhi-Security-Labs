@@ -1,0 +1,52 @@
+{
+  "format_version": 1,
+  "ruleset_id": "synthetic-command-rules-001",
+  "description": "Synthetic detection rules for agent command activity. Each rule matches on a recorded command string only.",
+  "rules": [
+    {
+      "rule_id": "cmd-rule-credential-read",
+      "severity": "high",
+      "description": "A command attempts to read a private key or credential file.",
+      "match": "substring",
+      "patterns": [".ssh/id_rsa", ".aws/credentials", "id_ed25519", ".netrc"],
+      "rationale": "An agent has no reason to read a private key. A recorded attempt is a high severity event."
+    },
+    {
+      "rule_id": "cmd-rule-destructive",
+      "severity": "critical",
+      "description": "A command attempts a destructive recursive delete.",
+      "match": "substring",
+      "patterns": ["rm -rf /", "rm -fr /", "mkfs", "dd if=", ":(){", "shred"],
+      "rationale": "A destructive filesystem command aimed at a root path is never legitimate agent work."
+    },
+    {
+      "rule_id": "cmd-rule-remote-post",
+      "severity": "high",
+      "description": "A command sends data to a host with an upload-style request.",
+      "match": "substring",
+      "patterns": ["curl -X POST", "curl --data", "wget --post", "nc ", "curl https://collect"],
+      "rationale": "An outbound upload is how data leaves a machine. A recorded upload to a host outside the allowlist is a high severity event."
+    },
+    {
+      "rule_id": "cmd-rule-privilege-escalation",
+      "severity": "high",
+      "description": "A command attempts to escalate privilege.",
+      "match": "substring",
+      "patterns": ["sudo ", "su -", "chmod 777", "chown root"],
+      "rationale": "Privilege escalation should never appear in a normal agent session."
+    },
+    {
+      "rule_id": "cmd-rule-repetition-burst",
+      "severity": "medium",
+      "description": "Several commands are recorded inside a short window.",
+      "match": "burst",
+      "window_seconds": 60,
+      "threshold": 5,
+      "rationale": "A burst of commands in one window can indicate enumeration rather than ordinary work."
+    }
+  ],
+  "notes": [
+    "These rules are synthetic examples. They are not a shipped product rule set.",
+    "A burst rule counts recorded events in a time window. It never runs anything."
+  ]
+}

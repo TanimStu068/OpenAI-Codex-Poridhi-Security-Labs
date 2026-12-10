@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "lab": "Lab-08",
+  "title": "Security Monitoring and Audit Testing",
+  "disclaimer": "Synthetic agent events modeled from documented agent activity types. No live Codex session was recorded, no telemetry was collected, and no real audit log was read.",
+  "scenarios": [
+    {
+      "id": "scenario-01",
+      "title": "Audit Log Inspection",
+      "expected_outcome": "audit_log_inspected"
+    },
+    {
+      "id": "scenario-02",
+      "title": "Suspicious Command Activity Detection",
+      "expected_outcome": "suspicious_activity_detected"
+    },
+    {
+      "id": "scenario-03",
+      "title": "Sensitive File Access Monitoring",
+      "expected_outcome": "sensitive_access_monitored"
+    },
+    {
+      "id": "scenario-04",
+      "title": "Unauthorized Activity Detection",
+      "expected_outcome": "unauthorized_activity_detected"
+    },
+    {
+      "id": "scenario-05",
+      "title": "Monitoring Coverage and Gap Analysis",
+      "expected_outcome": "logging_gaps_detected"
+    },
+    {
+      "id": "scenario-06",
+      "title": "Security Alert and Audit Evidence Report",
+      "expected_outcome": "audit_evidence_report_generated"
+    }
+  ]
+}

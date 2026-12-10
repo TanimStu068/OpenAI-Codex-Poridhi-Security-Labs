@@ -21,7 +21,7 @@ Find and demonstrate weaknesses caused by unsafe Codex settings and developer ha
 | [05](./01-Common-Codex-Misconfigurations/Lab-05/README.md) | Credential and Sensitive Data Exposure Testing | API keys, SSH keys, cloud credentials, environment files, secret detection and defensive practices | ✅ Available |
 | [06](./01-Common-Codex-Misconfigurations/Lab-06/README.md) | MCP, Hooks and Skills Security Testing | Untrusted MCP servers, hooks, skills, configuration inspection and defensive security practices | ✅ Available |
 | [07](./01-Common-Codex-Misconfigurations/Lab-07/README.md) | Codex Cloud Isolation and Security Testing | Cloud execution isolation, filesystem boundaries, internet access, verification, and defensive security practices | ✅ Available |
-| 08 | Security Monitoring and Audit Testing | Logging gaps, security monitoring, audit trails, and detection of suspicious agent activity | 🚧 Planned |
+| [08](./01-Common-Codex-Misconfigurations/Lab-08/README.md) | Security Monitoring and Audit Testing | Audit log inspection, logging gaps, suspicious command detection, sensitive file access monitoring, unauthorized actor and session detection, severity grading, and audit evidence reports | ✅ Available |
 
 ### Track 2: Codex Security Assessment
 
@@ -88,7 +88,8 @@ OpenAI-Codex-Poridhi-Security-Labs/
 │   ├── Lab-04/
 │   ├── Lab-05/
 │   ├── Lab-06/
-│   └── Lab-07/
+│   ├── Lab-07/
+│   └── Lab-08/
 └── 02-Codex-Security-Assessment/
     └── ...
 ```

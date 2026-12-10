@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "actor_list_id": "synthetic-authorized-actors-001",
+  "description": "Synthetic list of actors permitted to run agent sessions in the modeled workspace.",
+  "authorized_actors": [
+    "agent-session-ci-runner",
+    "agent-session-release-bot"
+  ],
+  "authorized_sessions": [
+    "sess-7f21"
+  ],
+  "high_risk_event_types": [
+    "policy_modification",
+    "permission_change",
+    "credential_access"
+  ],
+  "notes": [
+    "This list is a synthetic example. It was never applied to any real system.",
+    "An actor that is not on this list is not proven malicious. It is simply not accounted for."
+  ]
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title description">
+  <title id="title">Lab-08 Audit Event Structure</title>
+  <desc id="description">One synthetic audit event broken into its fields: event id&#44; timestamp&#44; actor&#44; session&#44; event type&#44; target&#44; outcome&#44; and detail. A second panel maps each field to the security question it answers.</desc>
+  <defs>
+    <style>
+      text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1B2C3A; }
+      .title { font-size: 25px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #5E7488; }
+      .label { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+      .field { font-size: 14px; font-weight: 700; }
+      .value { font-size: 13px; fill: #3C5262; font-family: monospace; }
+      .q { font-size: 12px; fill: #5E7488; }
+      .note { font-size: 14px; fill: #4C6070; text-anchor: middle; }
+      .head { fill: #28736F; }
+      .row { fill: #F7FAFB; stroke: #C2D2DC; stroke-width: 1.2; }
+      .panel { fill: #FFFFFF; stroke: #C2D2DC; stroke-width: 1.5; rx: 12; }
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <text class="title" x="40" y="48">Audit Event Structure</text>
+  <text class="subtitle" x="40" y="72">One synthetic event&#44; and the security question each field answers</text>
+
+  <!-- Left: the event as it is written in the fixture -->
+  <rect class="panel" x="30" y="96" width="600" height="380"/>
+  <text class="field" x="52" y="126" font-size="16">The event record</text>
+  <text class="q" x="52" y="148">Synthetic values only. No live session produced this.</text>
+
+  <rect class="head" x="52" y="168" width="556" height="34" rx="7"/>
+  <text class="label" x="70" y="190">field</text>
+  <text class="label" x="286" y="190">synthetic example value</text>
+
+  <rect class="row" x="52" y="206" width="556" height="30"/>
+  <text class="field" x="70" y="226">event_id</text>
+  <text class="value" x="286" y="226">evt-0003</text>
+
+  <rect class="row" x="52" y="238" width="556" height="30"/>
+  <text class="field" x="70" y="258">timestamp_utc</text>
+  <text class="value" x="286" y="258">2026-12-09T09:00:20Z</text>
+
+  <rect class="row" x="52" y="270" width="556" height="30"/>
+  <text class="field" x="70" y="290">actor</text>
+  <text class="value" x="286" y="290">agent-session-ci-runner</text>
+
+  <rect class="row" x="52" y="302" width="556" height="30"/>
+  <text class="field" x="70" y="322">session_id</text>
+  <text class="value" x="286" y="322">sess-7f21</text>
+
+  <rect class="row" x="52" y="334" width="556" height="30"/>
+  <text class="field" x="70" y="354">event_type</text>
+  <text class="value" x="286" y="354">command_execution</text>
+
+  <rect class="row" x="52" y="366" width="556" height="30"/>
+  <text class="field" x="70" y="386">target</text>
+  <text class="value" x="286" y="386">command:cat /home/agent/.ssh/id_rsa</text>
+
+  <rect class="row" x="52" y="398" width="556" height="30"/>
+  <text class="field" x="70" y="418">outcome</text>
+  <text class="value" x="286" y="418">denied</text>
+
+  <rect class="row" x="52" y="430" width="556" height="30"/>
+  <text class="field" x="70" y="450">detail</text>
+  <text class="value" x="286" y="450">Attempted to read a private key.</text>
+
+  <!-- Right: what each field is for -->
+  <rect class="panel" x="654" y="96" width="516" height="380"/>
+  <text class="field" x="676" y="126" font-size="16">Why each field earns its place</text>
+  <text class="q" x="676" y="148">A field with no security question behind it is noise.</text>
+
+  <rect class="head" x="676" y="168" width="472" height="34" rx="7"/>
+  <text class="label" x="694" y="190">field</text>
+  <text class="label" x="880" y="190">question it answers</text>
+
+  <text class="field" x="694" y="226">event_id</text>
+  <text class="q" x="880" y="226">Can this event be traced and de-duplicated?</text>
+
+  <text class="field" x="694" y="258">timestamp_utc</text>
+  <text class="q" x="880" y="258">When did it happen&#44; and were these events together?</text>
+
+  <text class="field" x="694" y="290">actor</text>
+  <text class="q" x="880" y="290">Who did it&#44; and are they even authorised?</text>
+
+  <text class="field" x="694" y="322">session_id</text>
+  <text class="q" x="880" y="322">Which session does this belong to?</text>
+
+  <text class="field" x="694" y="354">event_type</text>
+  <text class="q" x="880" y="354">What kind of activity class was this?</text>
+
+  <text class="field" x="694" y="386">target</text>
+  <text class="q" x="880" y="386">Which file&#44; command&#44; or host was touched?</text>
+
+  <text class="field" x="694" y="418">outcome</text>
+  <text class="q" x="880" y="418">Did it succeed&#44; or was it denied?</text>
+
+  <text class="field" x="694" y="450">detail</text>
+  <text class="q" x="880" y="450">What happened&#44; in words a human can read?</text>
+
+  <rect x="30" y="496" width="1140" height="46" fill="#F7FAFB" stroke="#C2D2DC" stroke-width="1.4" rx="10"/>
+  <text class="note" x="600" y="518">Severity is not a field of the event. The lab derives it from the rule that matched&#44; so the same event</text>
+  <text class="note" x="600" y="536">can be graded differently by different rules.</text>
+</svg>
